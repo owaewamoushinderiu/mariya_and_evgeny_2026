@@ -20,9 +20,26 @@ html,body{height:100%;margin:0;background:var(--bg);overflow:hidden;touch-action
 #bn{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 56px);transform:translateX(-50%);max-width:92vw;background:var(--ink);color:var(--gold);border:3px solid var(--gold);box-shadow:3px 3px 0 #000;font-size:10px;line-height:1.7;padding:9px 12px;text-align:center;opacity:0;transition:opacity .5s;pointer-events:none;z-index:6}
 #mute{position:fixed;right:8px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;font-size:14px;padding:6px 8px;background:var(--ink);color:#fff;border:2px solid var(--gold);cursor:pointer}
 .ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:10}
-#start{background:rgba(10,16,40,.82);color:#fff;text-align:center;padding:16px}
+#start{background:#060a22;color:#fff;text-align:center;padding:16px;overflow:hidden}
 #start h1{font-size:clamp(16px,5vw,30px);line-height:1.5;margin:16px 0;color:var(--gold);text-shadow:3px 3px 0 #a3262a}
 #start p{font-size:10px;line-height:1.8;margin:0 0 24px}
+#tc{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#garland{z-index:2}
+#card{position:relative;z-index:2;max-width:min(88vw,360px);padding:20px 18px 22px;background:repeating-linear-gradient(90deg,#3a2412 0 10px,#33200f 10px 12px);border:4px solid #e6b422;box-shadow:0 0 0 3px #5e3b1c,0 0 0 6px #e6b422,6px 6px 0 6px #000,0 0 40px 8px rgba(255,190,90,.25)}
+.cn{position:absolute;width:12px;height:12px;background:#ffd54a;border:3px solid #7a4a10;box-sizing:content-box}
+#card .ts1{margin:0 0 6px;color:#ffe9a8;text-shadow:2px 2px 0 #000}
+#card .ts2{margin:6px 0 18px;color:#ffe9a8;text-shadow:2px 2px 0 #000}
+#ts{display:block;margin:0 auto;width:min(70vw,260px);height:auto;image-rendering:pixelated}
+#card h1{margin:4px 0;animation:tg 2.4s ease-in-out infinite;text-shadow:3px 3px 0 #a3262a,0 0 14px rgba(255,213,74,.75)}
+@keyframes tg{50%{text-shadow:3px 3px 0 #a3262a,0 0 26px rgba(255,213,74,1)}}
+#go{font-size:13px;padding:16px 22px;box-shadow:inset -4px -4px 0 #a3262a,inset 4px 4px 0 #ff7a6b,0 0 0 3px #000,0 0 0 6px var(--gold);animation:gp 1.6s ease-in-out infinite}
+@keyframes gp{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.07);filter:brightness(1.18)}}
+#go:active{animation:none;transform:translateY(3px) scale(.96);box-shadow:inset 4px 4px 0 #a3262a,0 0 0 3px #000}
+#intro{position:fixed;inset:0;z-index:11;background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:16px;transition:opacity .6s;cursor:pointer}
+#itc{position:relative;max-width:min(90vw,420px);padding:24px 20px 18px;text-align:center;background:repeating-linear-gradient(90deg,#3a2412 0 10px,#33200f 10px 12px);border:4px solid #e6b422;box-shadow:0 0 0 3px #5e3b1c,6px 6px 0 3px #000}
+#itc h2{font-size:clamp(14px,4.6vw,22px);color:var(--gold);margin:0 0 14px;text-shadow:3px 3px 0 #a3262a,0 0 12px rgba(255,213,74,.5)}
+#itc p{font-size:clamp(9px,2.7vw,12px);line-height:1.9;color:#fff;margin:0 0 14px;text-shadow:2px 2px 0 #000}
+#itc small{font-size:7px;color:#e6b422}
 #garland{position:absolute;top:calc(env(safe-area-inset-top,0px) + 6px);left:0;right:0;display:flex;justify-content:space-around}
 #garland i{width:10px;height:10px;display:block;animation:bl 1.2s steps(2) infinite}
 @keyframes bl{0%{background:#e8403a}50%{background:#ffd54a}}
@@ -58,23 +75,27 @@ html,body{height:100%;margin:0;background:var(--bg);overflow:hidden;touch-action
 <button id="mute" style="display:none" aria-label="Звук">♪</button>
 <button id="kb" aria-label="Поцелуй"><svg viewBox="0 0 7 6" shape-rendering="crispEdges"><path fill="#d8352f" d="M1 0h2v1H1zM4 0h2v1H4zM0 1h7v2H0zM1 3h5v1H1zM2 4h3v1H2zM3 5h1v1H3z"/><path fill="#fff" d="M1 1h1v1H1z"/></svg></button>
 <div id="toast"></div>
+<div id="intro" style="display:none;opacity:0"><div id="itc"><i class="cn" style="left:-9px;top:-9px"></i><i class="cn" style="right:-9px;top:-9px"></i><i class="cn" style="left:-9px;bottom:-9px"></i><i class="cn" style="right:-9px;bottom:-9px"></i><h2 id="itT"></h2><p id="itG"></p><small>нажми, чтобы продолжить</small></div></div>
 
 <div id="start" class="ov">
+  <canvas id="tc"></canvas>
   <div id="garland"></div>
-  <p>С Новым годом!</p>
-  <h1>ЖЕНЯ<br>+<br>МАША</h1>
-  <p>Для вас приготовлен подарок</p>
-  <button class="btn" id="go">Открыть подарок</button>
+  <div id="card"><i class="cn" style="left:-9px;top:-9px"></i><i class="cn" style="right:-9px;top:-9px"></i><i class="cn" style="left:-9px;bottom:-9px"></i><i class="cn" style="right:-9px;bottom:-9px"></i>
+    <p class="ts1">С Новым годом!</p>
+    <canvas id="ts" width="96" height="56"></canvas>
+    <h1>ЖЕНЯ<br>+<br>МАША</h1>
+    <p class="ts2">Для вас приготовлен подарок</p>
+    <button class="btn" id="go">Открыть подарок</button>
+  </div>
 </div>
 
 <div id="cal" class="ov modal"><div class="card">
   <h2 id="calT"></h2><div class="grid" id="calG"></div>
-  <button class="btn" id="fin" style="display:none;margin-bottom:10px">Открыть главный подарок ❤️</button>
   <button class="btn" id="calX">Закрыть</button>
 </div></div>
 
 <div id="fin2" class="ov modal" style="z-index:12;padding:0;background:#070b1f"><canvas id="fc" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
-  <h1 style="position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:0;right:0;margin:0;padding:0 10px;text-align:center;color:var(--gold);font-size:clamp(11px,3.4vw,22px);line-height:1.7;text-shadow:3px 3px 0 #a3262a">С Новым 2026 Годом!<br>Женя + Маша ❤️</h1>
+  <h1 style="position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:0;right:0;margin:0;padding:0 10px;text-align:center;color:var(--gold);font-size:clamp(11px,3.4vw,22px);line-height:1.7;text-shadow:3px 3px 0 #a3262a">С Новым 2027 годом!<br>Женя + Маша ❤️</h1>
   <button class="btn" id="fb" style="position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 16px)">Вернуться на карту</button></div>
 <div id="quiz" class="ov modal"><div class="card"><h2 id="qT"></h2><div id="qB"></div><p id="qM" style="margin:6px 0 0;font-size:9px;line-height:1.6;color:#d8352f;min-height:14px"></p></div></div>
 <div id="polv" class="ov modal"><div class="pol" id="pol"></div>
@@ -165,12 +186,6 @@ const CAL = {
     2:  { t: "Подпись к 2 ноября", src: "" },
     14: { t: "Подпись к 14 ноября", src: "" },
     25: { t: "Подпись к 25 ноября", src: "" }
-  }},
-  // ДЕКАБРЬ 2026 (финальная зима): число: { t: "подпись", src: "путь к фото или видео" }
-  11: { days: {
-    8:  { t: "Подпись к 8 декабря", src: "" },
-    19: { t: "Подпись к 19 декабря", src: "" },
-    31: { t: "Подпись к 31 декабря", src: "" }
   }}
 };
 
@@ -202,7 +217,7 @@ const AUT = [[1560,50,0],[1620,70,1],[1700,45,2],[1760,85,0],[1820,40,1],[1880,7
 const PILE = [[1580,134],[1656,190],[1760,256],[1880,256],[1700,256]].map(([x,y]) => ({ x, y, t:-9 }));
 const WP = [[2020,242,300,28],[2286,184,28,86]];   // тропинки финальной зимы [x,y,w,h]
 const TREES2 = [[2060,60],[2120,180],[2160,300],[2250,120],[2250,300],[2380,60],[2400,180],[2380,300],[2500,60],[2520,200],[2500,300],[2050,300],[2160,100]];   // ёлки
-const TREE = { x:2300, y:182 }, PANEL = { x:2430, y:210 };   // главная ёлка и рубильник
+const TREE = { x:2300, y:182 }, PANEL = { x:2430, y:210 }, PT = { x:2385, y:206, on:0, t:0 };   // главная ёлка и рубильник
 const ORN = [   // 9 разноцветных ёлочных шариков для декабрьской ёлки
   { x:2075, y:120, c:"#d8352f" }, { x:2145, y:205, c:"#3f7fd6" }, { x:2190, y:65,  c:"#f4c542" },
   { x:2095, y:295, c:"#f58fb5" }, { x:2350, y:60,  c:"#3fd66f" }, { x:2475, y:95,  c:"#9b5de5" },
@@ -238,7 +253,7 @@ const CHESTS = [ { m:0, x:100, y:226, open:false }, { m:1, x:340, y:108, open:fa
   { m:2, x:548, y:106, open:false }, { m:3, x:700, y:228, open:false }, { m:4, x:900, y:282, open:false },
   { m:5, x:1090, y:228, open:false }, { m:6, x:1250, y:228, open:false }, { m:7, x:1440, y:108, open:false },
   { m:8, x:1590, y:108, open:false }, { m:9, x:1790, y:230, open:false }, { m:10, x:1950, y:284, open:false } ];   // сентябрь, октябрь, ноябрь   // июнь, июль, август   // март, апрель, май
-const PZ = [...QI.map(i => [i.x,i.y]), ...CHESTS.map(c => [c.x,c.y]), ...ORN.map(o => [o.x,o.y]), [FIRE.x,FIRE.y], [BRZ.x,BRZ.y], [VASE.x,VASE.y], [BLK.x,BLK.y], [TREE.x,TREE.y], [PANEL.x,PANEL.y], [FBED.x,FBED.y], [WCAN.x,WCAN.y], [BSK.x,BSK.y], [472,132], [1000,254], [1520,134], [2020,256]];   // защитные зоны
+const PZ = [...QI.map(i => [i.x,i.y]), ...CHESTS.map(c => [c.x,c.y]), ...ORN.map(o => [o.x,o.y]), [FIRE.x,FIRE.y], [BRZ.x,BRZ.y], [VASE.x,VASE.y], [BLK.x,BLK.y], [TREE.x,TREE.y], [PANEL.x,PANEL.y], [PT.x,PT.y], [FBED.x,FBED.y], [WCAN.x,WCAN.y], [BSK.x,BSK.y], [472,132], [1000,254], [1520,134], [2020,256]];   // защитные зоны
 const okZ = (x,y) => !PZ.some(([a,b]) => Math.hypot(a-x,b-y) < 26 || (Math.abs(a-x) < 24 && b > y-40 && b < y+4))
   && !(x > 210 && x < 424 && y > 165 && y < 312)   // зона зимнего катка и входа
   && !(Math.abs(x-FBED.x) < 42 && Math.abs(y-FBED.y) < 32)   // зона весенней грядки
@@ -288,7 +303,7 @@ function drawBush(x,y,c=G.h,hl=G.s3,bb=C.red){ const k = c+hl+bb, P = BC[k] || (
   shd(x,y,18); ctx.drawImage(P,x-10,y-14); }
 const SPR = { bench:mks(24,12,F => { F(0,0,24,3,"#c9954f"); F(0,3,24,2,"#a8743a"); F(0,5,24,1,"#6b4423"); F(1,6,3,6,"#5e3b1c"); F(20,6,3,6,"#5e3b1c"); F(1,7,22,2,"#8a5a2b"); F(1,7,22,1,"#b07a40"); }) };
 const bed = (a,b) => mks(28,12,F => { F(0,6,28,6,"#5e3b1c"); F(1,5,26,1,"#8a5a2b"); F(1,7,26,1,"#7a5230"); F(2,1,24,6,"#3e8a2e"); [[3,2,a],[8,0,b],[13,2,a],[18,0,b],[23,2,a],[6,4,b],[16,4,a]].forEach(([x,y,c]) => { F(x,y,3,3,c); F(x+1,y+1,1,1,"#ffe27a"); }); });   // клумба
-const BEN = [[228,95],[575,200],[1290,85],[1780,170],[2210,215]].map(([x,y]) => ({ x, y })); let SIT = null, TORCH = 0, IG = null, tp = null;   // лавочки (SIT — на какой сидят)
+const BEN = [[228,95],[575,200],[1290,85],[1780,170],[2210,215]].map(([x,y]) => ({ x, y })); let SIT = null, TORCH = 0, IG = null, tp = null, CS = null, BR = null, FALL = null, FL = -9, PGRACE = 0, CSDONE = 0, HOPEN = 0;   // PGRACE — пауза порталов после перехода, CSDONE — сцена уже пройдена, HOPEN — зальный сундук открыт   // лавочки (SIT — на какой сидят)
 solids.push([BRZ.x,BRZ.y,5]);
 BEN.forEach(b => [-9,0,9].forEach(a => solids.push([b.x+a,b.y-2,5])));   // лавочки — твёрдые
 [[655,140]].forEach(([x,y]) => [-9,0,9].forEach(a => solids.push([x+a,y-3,6])));   // клумба — твёрдая
@@ -403,7 +418,8 @@ const qs = () => { if (zn(h1.x) > 3){ const c = CHESTS.find(c => c.m === 11);
   }
   return (u.st === 2 ? "Открой оставшиеся сундуки" : u.st ? d.run : u.n < d.n ? (!TORCH ? "Возьми факел у жаровни" : d.lab+": "+u.n+"/"+d.n) : d.sub)+" | "+ct; };
 function banner(t){ const e = $("bn"); e.textContent = t; e.style.opacity = 1; clearTimeout(bt); bt = setTimeout(() => e.style.opacity = 0, 3000); }
-function hudUpdate(){ const tx = qs(), z = zn(h1.x); if (ac) swap(TZ[z]); if (tx !== hudT){ hudT = tx; $("hud").innerHTML = "<b>ТЕКУЩЕЕ ЗАДАНИЕ</b><br>"+tx; } if (started && z !== lz){ lz = z; banner(BN[z]); } }
+function hudUpdate(){ const tx = qs(), z = zn(h1.x); if (ac && !CS) swap(TZ[z]); if (tx !== hudT){ hudT = tx; $("hud").innerHTML = "<b>ТЕКУЩЕЕ ЗАДАНИЕ</b><br>"+tx; } QD.forEach((d,i) => { if (QS[d.k].st === 2 && (i !== 0 || QS.w.ice >= 3)) questCompleted[i] = 1; }); if (Q.lit || CHESTS.some(c => c.m === 11 && c.gone)) questCompleted[4] = 1;
+  if (started && !CS && z !== lz){ lz = z; if (!introShown[z]){ introShown[z] = 1; if (!questCompleted[z]) showIntro(z); } } }
 const ol = (x,y,w,h) => R(x-1,y-1,w+2,h+2,"#1b1b2b"), wg = (x,y,a,b) => { for (let r=0;r<5;r++) R(x-5+r,y-4+r,10-2*r,1,r ? a : b); };   // контур; треугольная долька
 function drawQI(i,x,y){ const k = i.k;
   if (i.q === 'w'){ R(x-6,y-1,12,3,"#7a5230"); R(x-5,y-4,10,3,C.woodD); R(x-4,y-6,8,2,"#7a5230"); R(x-1,y-6,2,7,C.red); R(x-8,y-2,2,1,C.woodD); R(x+6,y,2,1,C.woodD); }   // охапка хвороста
@@ -619,6 +635,68 @@ function confetti(x,y){ const cs = [C.red,C.gold,C.pink,"#3f7fd6","#40916c","#ff
   for (let i=0;i<40;i++) P("c",x,y,(Math.random()-.5)*110,-20-Math.random()*70,1.8,cs[i%6],140);
   for (let i=0;i<6;i++) P("h",x+(Math.random()-.5)*16,y-4,(Math.random()-.5)*24,-24-Math.random()*16,1.8,0,0); }
 /* Поцелуй: K.ph "run" — Женя подбегает, "kiss" — анимация 1.6 с */
+const portalAt = (x,y,a) => { y -= 22; ctx.globalAlpha = a;   // сияющий портал (вход и обратный)
+  ctx.globalCompositeOperation = "lighter"; const g = ctx.createRadialGradient(x,y,2,x,y,36); g.addColorStop(0,"rgba(170,110,255,.4)"); g.addColorStop(1,"rgba(170,110,255,0)"); ctx.fillStyle = g; ctx.fillRect(x-36,y-36,72,72); ctx.globalCompositeOperation = "source-over";
+  for (let dy=-22;dy<=22;dy++){ const h = Math.round(14*Math.sqrt(1-dy*dy/484)); R(x-h,y+dy,2*h,1,dy%4 ? "#1a0a40" : "#2c1470"); }
+  [[14,22,"#c9a8ff"],[10,17,"#7a3fe0"],[6,11,"#fff"]].forEach(([rx,ry,c],r) => { for (let i=0;i<20;i++){ const t = T*(2+r)*(r%2 ? -1 : 1)+i*.314; R(Math.round(x+Math.cos(t)*rx)-1,Math.round(y+Math.sin(t)*ry)-1,3,3,c); } }); ctx.globalAlpha = 1; };
+function drawPortal(){ if (PT.on) portalAt(PT.x,PT.y,Math.min(1,(T-PT.t)/1.2)); }
+const rr = (() => { let q = 77; return () => (q = (q*16807) % 2147483647) / 2147483647; })();
+function crack(){ if (!ac) return; const t = ac.currentTime, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();   // треск и удар
+  s.buffer = nbuf(); f.type = "highpass"; f.frequency.value = 900; g.gain.setValueAtTime(.3,t); g.gain.exponentialRampToValueAtTime(.001,t+.35); s.connect(f); f.connect(g); g.connect(master); s.start(t,Math.random()); s.stop(t+.4);
+  tone(master,110,t,.3,"square",.07); tone(master,880,t+.02,.25,"triangle",.05); }
+function flash(W,H){ let a = Math.max(0,1-(T-FL)/.35)*.8; if (FALL) a = Math.max(a,Math.pow(Math.min(1,(T-FALL.t)/1.4),2)); if (a > 0){ ctx.globalAlpha = a; R(0,0,W,H,FALL ? "#e8dcff" : "#fff"); ctx.globalAlpha = 1; } }   // вспышка и переход при падении
+function startCS(q){ PGRACE = T+1.5; CS = { quick:q ? 1 : 0, qi:0, t:T, b:null, d:[], st:Array.from({length:110}, () => [rr(),rr(),rr()*6]), m:0, c0:0, free:0, lock:0, ch:null, fin:0, fd:0 }; modal = true; target = null; joy = null; $("hud").style.display = "none"; $("kb").style.display = "none"; sfx();   // кат-сцена: управление отключено
+  if (ac && cur){ const t = ac.currentTime, c = cur; c.g.gain.cancelScheduledValues(t); c.g.gain.setValueAtTime(c.g.gain.value,t); c.g.gain.linearRampToValueAtTime(0,t+1); setTimeout(() => killTheme(c),1100); } clearTimeout(swT); cur = null; want = -1; }
+function spawnSafe(){ const a = [[0,34],[-12,36],[12,36],[0,46],[-24,32],[24,32],[0,-44]].map(([x,y]) => [PT.x+x,PT.y+y]).filter(([x,y]) => !blocked(x,y) && Math.hypot(x-PT.x,y-PT.y) >= 26);   // свободные клетки тропинки рядом с порталом, вне столбов, ёлки и сугробов
+  const [p,q] = [a[0] || [PT.x,PT.y+40], a[1] || [(a[0] || [PT.x,PT.y+40])[0]+12,(a[0] || [PT.x,PT.y+40])[1]+8]]; h1.x = p[0]; h1.y = p[1]; h2.x = q[0]; h2.y = q[1]; }
+function exitCS(){ $("hud").style.display = ""; $("kb").style.display = "flex"; if (cur){ killTheme(cur); cur = null; } clearTimeout(swT); want = -1; CS = null; BR = null; FALL = null; modal = false; joy = null; target = null; spawnSafe(); PGRACE = T+1.5;   // портал в Декабре остаётся навсегда
+   h1.moving = h2.moving = false; h1.dir = h2.dir = "d"; K.on = 0; }   // назад в декабрь, зимняя музыка вернётся сама
+function openHall(){ const c = CS; if (!c.ch.open){ c.ch.open = 1; HOPEN = 1; for (let i=0;i<16;i++) c.d.push({ x:c.ch.x+(rr()-.5)*10, y:c.ch.y-6, vx:(rr()-.5)*40, vy:-20-rr()*30, a:0, l:1.2, s:3 }); }   // последний сундук → «Сердце из фото» (можно открыть снова)
+  c.lock = 1; c.fin = T; c.fd = 0; target = null; joy = null; h1.moving = h2.moving = false; sfx(); chime(); }
+function csPtr(e){ const c = CS; if (!c.free || c.lock) return; cv.setPointerCapture(e.pointerId); const r = cv.getBoundingClientRect(), x = (e.clientX-r.left)/r.width*cv.width, y = (e.clientY-r.top)/r.height*cv.height;
+  if (Math.hypot(x-c.ch.x,y-c.ch.y+6) < 14 && Math.hypot(h1.x-c.ch.x,h1.y-c.ch.y) < 80){ openHall(); return; }
+  if (e.pointerType === "touch") joy = { ox:e.clientX, oy:e.clientY, x:0, y:0 }; else target = [x,y]; }
+function csMove(dt,W,H){ const k = keys; let dx = (k.ArrowRight||k.d?1:0)-(k.ArrowLeft||k.a?1:0), dy = (k.ArrowDown||k.s?1:0)-(k.ArrowUp||k.w?1:0), wb = Math.round(H*.5);   // ходьба по залу: клавиши, тап, джойстик
+  if (!dx && !dy && joy){ dx = joy.x; dy = joy.y; }
+  if (!dx && !dy && target){ const ex = target[0]-h1.x, ey = target[1]-h1.y, d = Math.hypot(ex,ey); if (d < 2) target = null; else { dx = ex/d; dy = ey/d; } }
+  const l = Math.hypot(dx,dy); if (l > 1){ dx /= l; dy /= l; }
+  const mv = (h,ax,ay,sp) => { const nx = Math.max(14,Math.min(W-14,h.x+ax*sp)), ny = Math.max(wb+26,Math.min(H-8,h.y+ay*sp)); h.moving = nx !== h.x || ny !== h.y; h.x = nx; h.y = ny; if (Math.abs(ax) > Math.abs(ay)) h.dir = ax > 0 ? "r" : "l"; else if (ay) h.dir = ay > 0 ? "d" : "u"; };
+  if (dx || dy) mv(h1,dx,dy,62*dt); else h1.moving = false;
+  const fx = h1.x-h2.x, fy = h1.y-h2.y, fd = Math.hypot(fx,fy); h2.moving = false; if (fd > 15) mv(h2,fx/fd,fy/fd,Math.min(62*dt*(fd>40?1.3:1),fd-14)); }
+function csFrame(dt,W,H){ const c = CS, t = T-c.t, wb = Math.round(H*.5), yf = wb+46, cx = Math.round(W/2);   // секретная локация: окно небоскрёба, прогулка, рука в руке, рушатся здания, затем свободная ходьба
+  if (!c.b){ c.b = []; let x = -4; while (x < W){ const w = 14+(rr()*16|0); c.b.push({ x, w, h:Math.round(wb*(.28+rr()*.62)), s:rr()*99|0, o:0 }); x += w+1+(rr()*3|0); }
+    [...c.b].sort((a,b) => Math.abs(a.x-cx)-Math.abs(b.x-cx)+(rr()-.5)*60).forEach((b,i) => b.o = i); }
+  if (c.quick && !c.qi){ c.qi = 1; c.m = T; c.c0 = T-99; c.free = 1; c.rpOn = 1; c.ch = { x:W-30, y:wb+40, open:HOPEN, m:99 }; c.rp = { x:Math.round(W*.2)+8, y:H-16 };   // повторный вход: сразу в зал, здания уже обрушены
+    h1.x = c.rp.x+40; h1.y = H-26; h2.x = h1.x+14; h2.y = H-22; h1.dir = h2.dir = "u"; h1.moving = h2.moving = false; target = null; joy = null; if (ac) startTheme(4); }
+  const wk = Math.max(0,Math.min(1,(t-.8)/3.6)), e = wk*wk*(3-2*wk), hold = wk >= 1 && !c.free, mx = W*.1+6+(cx-W*.1-6)*e, my = yf+10-10*e;
+  if (wk >= 1 && !c.m){ c.m = T; if (ac) startTheme(4); }   // в момент рукопожатия — Pixies (играет и дальше)
+  if (c.m && T-c.m > 1.5 && !c.c0) c.c0 = T;   // через 1.5 с — здания рушатся
+  const du = 3.4, sg = Math.max(.3,Math.min(1.2,7.6/Math.max(1,c.b.length-1))), pp = b => c.c0 ? Math.max(0,Math.min(1,(T-c.c0-b.o*sg)/du)) : 0, tEnd = c.c0 + (c.b.length-1)*sg+du+1.5, quake = c.c0 && !c.free && T < tEnd-1.5 &&   // замедлено ~2.3×: здание оседает 3.4 с, всего ≈ 12 с
+     c.b.some(b => { const p = pp(b); return p > 0 && p < 1; });
+  if (c.c0 && T > tEnd && !c.free){ c.free = 1; CSDONE = 1; c.ch = { x:W-30, y:wb+40, open:0, m:99 }; h1.x = cx-6; h1.y = yf; h2.x = cx+6; h2.y = yf; h1.dir = h2.dir = "u"; h1.moving = h2.moving = false; target = null; joy = null; FL = T; toast("Управление вернулось — найди сундук у окна",4000); }   // обрушение закончилось → управление и последний сундук
+  if (c.rpOn) c.rp = { x:Math.round(W*.2)+8, y:H-16 };   // обратный портал внизу зала, у входа
+  if (c.free && !c.lock){ csMove(dt,W,H); if (!c.ch.open && Math.hypot(h1.x-c.ch.x,h1.y-c.ch.y) < 20) openHall();
+    if (c.rpOn && T > PGRACE && Math.hypot(h1.x-c.rp.x,h1.y-c.rp.y+6) < 16){ FL = T; exitCS(); return; } }   // зашли в портал → назад в Декабрь, зимняя музыка вернётся сама
+  if (c.fin && T-c.fin > .8 && !c.fd){ c.fd = 1; show("fin2",true); finale(); }
+  ctx.save(); if (quake) ctx.translate(Math.round((rr()-.5)*3),Math.round((rr()-.5)*3));
+  R(-6,-6,W+12,H+12,"#06070f");
+  for (let y=0;y<wb;y+=4) R(0,y,W,4,mix("#050a22","#1c2756",y/wb));   // ночное небо
+  c.st.forEach(([a,b,p]) => R(a*W,b*wb*.8,1,1,((T*2+p)|0)%3 ? "#fff" : "#8892c8")); R(W*.8,wb*.14,7,7,"#f4f0d0"); R(W*.8+1,wb*.14-1,5,9,"#f4f0d0");
+  c.b.forEach(b => { const p = pp(b), hh = Math.round(b.h*(1-p*p)), jx = p > 0 && p < 1 ? Math.round((rr()-.5)*2) : 0;
+    R(b.x+jx,wb-hh,b.w,hh,"#0c1030"); R(b.x+jx,wb-hh,1,hh,"#18204e"); if (b.s%3 === 0) R(b.x+jx+(b.w>>1),wb-hh-4,1,4,"#0c1030");
+    if (p < .3) for (let yy=wb-hh+4;yy<wb-3;yy+=5) for (let xx=b.x+2;xx<b.x+b.w-2;xx+=4) R(xx+jx,yy,2,3,((xx*7+yy*13+b.s)%5) < 2 ? "#ffd966" : "#141a40");   // огоньки в окнах
+    if (p > 0 && p < 1){ if (rr() < .5) c.d.push({ x:b.x+rr()*b.w, y:wb-2, vx:(rr()-.5)*16, vy:-5-rr()*13, a:0, l:3+rr()*1.5, s:3+(rr()*4|0) });
+      if (p < .2){ ctx.globalAlpha = 1-p/.2; R(b.x-4,wb-10,b.w+8,10,"#fff0b0"); R(b.x,wb-18,b.w,18,"#ffb43a"); ctx.globalAlpha = 1; } } });   // вспышка у основания, пыль
+  c.d = c.d.filter(d => d.a < d.l).slice(-800); c.d.forEach(d => { d.a += dt; d.x += d.vx*dt; d.y += d.vy*dt; ctx.globalAlpha = (1-d.a/d.l)*.55; const z = Math.round(d.s*(1+d.a/d.l*.6)); R(d.x,d.y,z,z,["#8a8aa0","#c8c8d8","#505068"][d.s%3]); }); ctx.globalAlpha = 1;
+  for (let k=0;k<=6;k++) R(Math.round(k*(W-3)/6),0,3,wb,"#0a0b14"); R(0,0,W,4,"#0a0b14"); R(0,wb,W,5,"#1a1c2a"); R(0,wb,W,1,"#3a3e5a");   // рама панорамного окна
+  R(0,wb+5,W,H-wb,"#0d0e18"); for (let y=wb+6;y<H;y+=12) R(0,y,W,1,"#151826"); for (let i=0;i<8;i++){ ctx.globalAlpha = .1; R(W*.2,wb+8+i*9,W*.6,1,"#7a8cff"); } ctx.globalAlpha = 1;   // пол с отражением
+  R(0,wb+5,7,H,"#07080f"); R(W-7,wb+5,7,H,"#07080f"); R(3,wb+16,12,38,"#2a2a44"); R(5,wb+18,8,34,"#454570");   // стены, дверь
+  const m1 = { x:mx-6, y:my, dir:hold ? "u" : "r", moving:!hold && t > .8 }, z1 = { x:mx+6, y:my, dir:hold ? "u" : "r", moving:!hold && t > .8 };
+  const L = c.free ? [h1,h2] : [m1,z1], lst = [[L[0].y,() => dHero(L[0],LOOK.winter.m)],[L[1].y,() => dHero(L[1],LOOK.winter.z)]]; if (c.free) lst.push([c.ch.y,() => drawChest(c.ch)]); if (c.rpOn) lst.push([c.rp.y,() => { portalAt(c.rp.x,c.rp.y,1); ctx.font = "6px 'Press Start 2P',monospace"; ctx.textAlign = "center"; ctx.fillStyle = "#000"; ctx.fillText("В ДЕКАБРЬ",c.rp.x+1,c.rp.y-47); ctx.fillStyle = "#e8dcff"; ctx.fillText("В ДЕКАБРЬ",c.rp.x,c.rp.y-48); ctx.textAlign = "left"; }]);
+  lst.sort((a,b) => a[0]-b[0]).forEach(i => i[1]()); if (hold){ R(mx-3,my-9,6,4,"#1b1b2b"); R(mx-2,my-8,4,2,C.skin); }   // соединённые руки
+  if (c.free && joy && joy.dx !== undefined){ const r = cv.getBoundingClientRect(); ctx.strokeStyle = "#fff8"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc((joy.ox-r.left)/S,(joy.oy-r.top)/S,14,0,7); ctx.stroke(); R((joy.dx-r.left)/S-2,(joy.dy-r.top)/S-2,4,4,"#ffd54acc"); }   // виртуальный джойстик снова виден
+  if (t < .8){ ctx.globalAlpha = 1-t/.8; R(-6,-6,W+12,H+12,"#fff"); ctx.globalAlpha = 1; }
+  ctx.restore(); vig(W,H); flash(W,H); }
 function benchAct(){ if (SIT) return true; if (modal || K.on || SK.tr || SB.st === 2 || SU.st === 3) return false; const b = BEN.find(b => Math.hypot(h1.x-b.x,h1.y-b.y+4) < 34); if (!b) return false; sit(b); return true; }   // Пробел / Enter у лавочки
 function sit(b){ SIT = b; target = null; joy = null; h1.x = b.x-5; h1.y = b.y-1; h2.x = b.x+6; h2.y = b.y-1; h1.dir = h2.dir = "d"; h1.moving = h2.moving = false; h1.hop = h2.hop = -2; }
 function stand(){ h1.x = SIT.x-6; h1.y = SIT.y+12; h2.x = SIT.x+6; h2.y = SIT.y+12; h1.hop = h2.hop = 0; SIT = null; }
@@ -669,10 +747,10 @@ function drawGate(x,y){                            // столб ворот; с�
     [-9,6].forEach(a => { R(x+a,y-19,3,1,C.dark); R(x+a,y-18,3,4,"#ffa23a"); R(x+a+1,y-17,1,2,"#ffe27a"); }); }
   R(x-3,y-30,6,6,gi === 3 ? "#ffa23a" : C.lamp); R(x-4,y-31,8,1,C.dark); R(x-1,y-29,2,3,gi === 3 ? "#ffe27a" : C.snow3);
 }
-function drawChest(c){ const x = c.x, y = c.y; shd(x,y+2,18); ctx.drawImage(CH[c.open ? 1 : 0],x-9,y-14); if (!c.open && ((T*3)|0)%2) R(x+6,y-10,2,2,C.snow3); }
+function drawChest(c){ if (c.gone) return; const x = c.x+(c.sx||0), y = c.y; shd(x,y+2,18); ctx.drawImage(CH[c.open ? 1 : 0],x-9,y-14); if (!c.open && ((T*3)|0)%2) R(x+6,y-10,2,2,C.snow3); }
 function dHero(h,L){ const x = Math.round(h.x), y = Math.round(h.y), bob = h.moving && ((T*8|0)%2) ? 1 : 0, g = HC.getContext("2d");
   ctx.globalAlpha = .3; R(x-4,y-1,8,1,"#000"); R(x-5,y,10,2,"#000"); R(x-4,y+2,8,1,"#000"); ctx.globalAlpha = 1;   // овальная тень под ногами
-  g.clearRect(0,0,24,34); ctx = g; drawHero({ ...h, x:12, y:30-bob },L); ctx = c0; olc(HC,"#1b1b2b"); c0.drawImage(HC,x-12,y-30); drawHeld(h,x,y); }   // контур, шаг и предметы в руках
+  g.clearRect(0,0,24,34); ctx = g; drawHero({ ...h, x:12, y:30-bob },L); ctx = c0; olc(HC,"#1b1b2b"); if (FALL && (h === h1 || h === h2)){ const f = Math.min(1,(T-FALL.t)/1.4), px = x+(PT.x-x)*f, py = y+(PT.y-10-y)*f; c0.save(); c0.translate(px,py-12); c0.rotate(f*12); c0.scale(1-f*.95,1-f*.95); c0.drawImage(HC,-12,-18); c0.restore(); } else { c0.drawImage(HC,x-12,y-30); drawHeld(h,x,y); } }   // падение: вращение и уменьшение   // контур, шаг и предметы в руках
 function drawHero(h,L){                            // 16-бит герой из прямоугольников; L — наряд из LOOK
   const x = Math.round(h.x), y = Math.round(h.y-(h.hop||0)), st = h.moving ? ((T*8|0)%2) : 0, hx = h.lean||0, bx = hx ? Math.sign(hx) : 0, rc = h.reach||0, e = L.t||0, b = y-e, f = L.f||0, w = L.lw||2, sn = C.skin;
                                                     // тень под ногами
@@ -753,7 +831,8 @@ function step(h,dx,dy,sp){                         // шаг с раздельн
 }
 const toWorld = e => { const r = cv.getBoundingClientRect(); return [(e.clientX-r.left)/r.width*cv.width+camX, (e.clientY-r.top)/r.height*cv.height+camY]; };
 cv.addEventListener("pointerdown", e => {
-  if (modal || SK.tr || SB.st === 2 || SU.st === 3) return; const w = toWorld(e), cc = CHESTS.find(c => (c.open || (CFG.quiz[c.m] && Math.hypot(h1.x-c.x,h1.y-c.y) < 90)) && Math.hypot(w[0]-c.x,w[1]-c.y+4) < 14); if (cc){ if (cc.open) reopen(cc); else { cc.near = 1; openChest(cc); } return; }
+  if (CS){ csPtr(e); return; }
+  if (modal || SK.tr || SB.st === 2 || SU.st === 3) return; const w = toWorld(e), cc = CHESTS.find(c => !c.gone && (c.open || ((CFG.quiz[c.m] || c.m === 11) && Math.hypot(h1.x-c.x,h1.y-c.y) < 90)) && Math.hypot(w[0]-c.x,w[1]-c.y+4) < 14); if (cc){ if (cc.open) reopen(cc); else { cc.near = 1; openChest(cc); } return; }
   if (!K.on && Q.inv.length && onTree(w[0],w[1])){ if (!nearTree()){ toast("Подойди ближе к ёлке!"); target = [TREE.x,TREE.y+18]; return; } hangBall(w[0],w[1]); return; }   // вешаем шарик на выбранное место кроны
   if (!TORCH && QS.a.n < 4 && Math.hypot(w[0]-BRZ.x,w[1]-BRZ.y+10) < 16 && Math.hypot(h1.x-BRZ.x,h1.y-BRZ.y) < 90){ TORCH = 1; whoosh(); toast("Факел взят! Зажги тыквы"); return; }   // тап по жаровне
   const bn = BEN.find(b => Math.hypot(w[0]-b.x,w[1]-b.y+6) < 14); if (bn && !SIT && !K.on && !SK.on && Math.hypot(h1.x-bn.x,h1.y-bn.y+4) < 40){ sit(bn); return; }   // тап по лавочке
@@ -770,6 +849,7 @@ cv.addEventListener("pointermove", e => {
   if (joy){ let dx = e.clientX-joy.ox, dy = e.clientY-joy.oy, d = Math.hypot(dx,dy);
     if (d > 40){ joy.ox = e.clientX-dx/d*40; joy.oy = e.clientY-dy/d*40; d = 40; }
     joy.x = d>6 ? dx/Math.max(d,1) : 0; joy.y = d>6 ? dy/Math.max(d,1) : 0; joy.dx = e.clientX; joy.dy = e.clientY; }
+  else if (CS){ if (CS.free && !CS.lock){ const r = cv.getBoundingClientRect(); target = [(e.clientX-r.left)/r.width*cv.width,(e.clientY-r.top)/r.height*cv.height]; } }
   else if (!modal) target = toWorld(e);                                            // зажал кнопку и ведёшь курсор
 });
 const endPtr = () => { joy = null; };
@@ -778,6 +858,13 @@ addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter"){ e.pr
 addEventListener("keyup", e => { keys[e.key] = false; });
 
 function update(dt){
+  if (BR){ const q = T-BR.t, c = BR.c;   // распад сундука → портал на его месте → падение героев → кат-сцена
+    c.sx = q < .5 ? Math.round((Math.random()-.5)*3) : 0;
+    if (q > .5 && !BR.b){ BR.b = 1; c.gone = 1; c.open = 1; FL = T; crack(); for (let i=0;i<34;i++) P("c",c.x,c.y-6,(Math.random()-.5)*130,-30-Math.random()*90,.9+Math.random()*.4,["#8a5a2b","#c9954f","#5e3b1c",C.gold][i%4],170); PT.x = c.x; PT.y = c.y+18; PT.on = 1; PT.t = T; }
+    if (q > 1.7 && !BR.f){ BR.f = 1; FALL = { t:T }; }
+    if (BR.f && T-FALL.t > 1.4){ FALL = null; BR = null; startCS(); } }
+  if (PT.on && !modal && !BR && !FALL && !CS && T > PGRACE && Math.hypot(h1.x-PT.x,h1.y-PT.y+8) < 16){ FL = T; startCS(CSDONE); }   // вход в портал Декабря (после первого раза — сразу в зал)
+  if (CS) return;
   let dx = 0, dy = 0;
   if (!modal){
     const k = keys; dx = (k.ArrowRight||k.d?1:0)-(k.ArrowLeft||k.a?1:0); dy = (k.ArrowDown||k.s?1:0)-(k.ArrowUp||k.w?1:0);
@@ -832,7 +919,7 @@ function update(dt){
   const fx = h1.x-h2.x, fy = h1.y-h2.y, fd = Math.hypot(fx,fy);
   if (!SK.tr && SU.st !== 3){ h2.moving = false; if (K.on) kissUpdate(dt); else if (fd > 15) h2.moving = step(h2,fx/fd,fy/fd,Math.min((SK.on?84:62)*dt*(fd>40?1.3:1),fd-14)); }
   // сундучки
-  CHESTS.forEach(c => { const d = Math.hypot(h1.x-c.x,h1.y-c.y); if (d > 30) c.near = 0; else if (d < 16 && !c.near && !modal){ c.near = 1; c.open ? reopen(c) : openChest(c); } });   // повтор — только после отхода
+  CHESTS.forEach(c => { const d = Math.hypot(h1.x-c.x,h1.y-c.y); if (d > 30) c.near = 0; else if (d < 16 && !c.near && !modal){ c.near = 1; c.gone || (c.open ? reopen(c) : openChest(c)); } });   // повтор — только после отхода
   ORN.forEach(o => { if (!o.got && !modal && Math.hypot(h1.x-o.x,h1.y-o.y) < 14){ o.got = 1; Q.n++; Q.inv.push(o.c); if (ac){ note(1318,ac.currentTime,.25); note(1760,ac.currentTime+.08,.3); } toast("Шарики: "+Q.n+"/"+ORN.length); } });   // сбор шариков
   if (Q.dec && !Q.lit && !modal && Math.hypot(h1.x-PANEL.x,h1.y-PANEL.y) < 22){ Q.lit = 1; Q.st = T+1; sfx(); }   // рубильник → гирлянда → через 1 с буря
   if (Q.st){ const t = T-Q.st; if (t > 0 && !Q.m){ Q.m = 1; modal = true; target = null; joy = null; }
@@ -907,6 +994,7 @@ function show(id,on){ $(id).style.display = on ? "flex" : "none"; }
 let curM = 0, tt, bt;
 function toast(t,ms=2600){ const e = $("toast"); e.textContent = t; e.style.display = "block"; clearTimeout(tt); tt = setTimeout(() => e.style.display = "none", ms); }
 function openChest(c){
+  if (c.m === 11){ modal = true; target = null; joy = null; BR = { c, t:T, b:0, f:0 }; sfx(); return; }   // сундук Декабря: без фото, распадается
   modal = true; target = null; joy = null; curM = c.m;
   if (CFG.quiz[c.m] && !c.ok) askQ(c); else unlock(c);       // январь — сразу, февраль — через вопрос
 }
@@ -926,7 +1014,7 @@ function showCal(mi){
   for (let i=0;i<first;i++) g.appendChild(document.createElement("span"));
   for (let d=1; d<=n; d++){ const b = document.createElement("button"); b.className = "d"+(data[d]?" y":""); b.textContent = d;
     if (data[d]) b.onclick = () => showPol(mi,d); else b.disabled = true; g.appendChild(b); }
-  $("fin").style.display = mi === 11 ? "block" : "none"; show("polv",false); show("cal",true);
+  show("polv",false); show("cal",true);
 }
 function showPol(mi,d){
   const it = CAL[mi].days[d], p = $("pol"); p.innerHTML = "";
@@ -941,8 +1029,7 @@ function showPol(mi,d){
 }
 $("polX").onclick = () => showCal(curM);
 let fa = 0;                                                  // финал: сердце из фотографий
-$("fin").onclick = () => { show("cal",false); show("fin2",true); finale(); };
-$("fb").onclick = () => { show("fin2",false); fa = 0; modal = false; };
+$("fb").onclick = () => { show("fin2",false); fa = 0; if (CS){ CS.lock = 0; CS.fin = 0; CS.rpOn = 1; toast("Герои остаются в зале. Портал «В декабрь» — внизу, у входа",4500); } else modal = false; };   // после «Сердца из фото» — назад в декабрь
 function finale(){ const c = $("fc"), g = c.getContext("2d"); c.width = c.clientWidth; c.height = c.clientHeight; const W = c.width, H = c.height, rnd = Math.random;
   const im = Object.values(CAL).flatMap(m => Object.values(m.days)).map(d => d.src).filter(u => u && !/\.(mp4|webm|mov)$/i.test(u)).map(u => { const i = new Image(); i.src = u; return i; });
   const cols = ["#f58fb5","#3f7fd6","#e6b422","#40916c","#d8352f","#8a5ad6"];
@@ -972,7 +1059,9 @@ const TH = [
   { bt:.42, ty:"sine", v:.075, box:1, m:mel("D4 G4 G4:.5 A4:.5 G4:.5 F#4:.5 E4 E4 E4 A4 A4:.5 B4:.5 A4:.5 G4:.5 F#4 D4 D4 B4 B4:.5 C5:.5 B4:.5 A4:.5 G4 E4 D4:.5 D4:.5 E4 A4 F#4 G4:3 R:1") },   // зима: шкатулка
   { bt:.27, ty:"triangle", v:.07, m:mel("C5 E5 G5 E5 A5:2 G5 F5 A5 C6 A5 G5:2 E5 D5 F5 A5 F5 B5:2 A5 G5 E5 C5 D5 C5:3 R:1") },   // весна
   { bt:.34, gap:.6, ty:"sine", v:.07, box:1, m:mel("E5 G5 C6:2 B5 G5 A5:2 G5 E5 F5 A5 C6:2 B5 G5 E5:3 D5 F5 A5:2 G5 E5 C5:3 R:1") },   // лето: лёгкая, светлая
-  { bt:.5, ty:"sine", v:.08, m:mel("A4 C5 E5:2 D5 C5 B4 D5 G5:2 F5 E5 D5 F5 A5:2 G5 F5 E5:2 C5 A4:3 R:1") } ];   // осень
+  { bt:.5, ty:"sine", v:.08, m:mel("A4 C5 E5:2 D5 C5 B4 D5 G5:2 F5 E5 D5 F5 A5:2 G5 F5 E5:2 C5 A4:3 R:1") },
+  { bt:.3, gap:.6, ty:"square", v:.035, m:mel(["B5 G#5 E5 G#5 B5 E6 B5 G#5","C#6 G#5 E5 G#5 C#6 E6 C#6 G#5","D#6 C6 G#5 C6 D#6 G#6 D#6 C6","C#6 A5 E5 A5 C#6 E6 C#6 A5"].map(r => r+" "+r).join(" ")),   // «Where Is My Mind?»: высокий рифф, аккорды E – C#m – G# – A, мягкий бас
+    ch:[[[164.81,246.94,329.63,415.3],4.8],[[138.59,207.65,277.18,329.63],4.8],[[103.83,155.56,207.65,261.63],4.8],[[110,220,277.18,329.63],4.8]], bass:[[82.41,4.8],[69.3,4.8],[103.83,4.8],[110,4.8]] } ];   // осень
 const TZ = [0,1,2,3,0];                                      // зона карты → тема (финальная зима = зимняя)
 let want = 0, cur = null, swT, nb;
 const nbuf = () => nb || (nb = (() => { const b = ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate), d = b.getChannelData(0); for (let i=0;i<d.length;i++) d[i] = Math.random()*2-1; return b; })());
@@ -987,7 +1076,8 @@ const AM = [
   c => ns(c,"lowpass",420,.7,.09,.13,.07),                                                       // зима: морозный ветер
   c => { ns(c,"lowpass",900,.5,.04,.2,.02); c.t2 = setTimeout(() => bird(c), 1000); },           // весна: ветерок + птицы
   c => {},                                     // лето: листва + цикады
-  c => { ns(c,"bandpass",600,3,.04,.1,.017,.08,300); ns(c,"highpass",3200,.5,.018,.3,.01); } ];   // осень: плавающий ветер + шуршание
+  c => { ns(c,"bandpass",600,3,.04,.1,.017,.08,300); ns(c,"highpass",3200,.5,.018,.3,.01); },
+  c => { const d = ac.createDelay(1), fb = ac.createGain(), wet = ac.createGain(); d.delayTime.value = .36; fb.gain.value = .38; wet.gain.value = .5; c.g.connect(d); d.connect(fb); fb.connect(d); d.connect(wet); wet.connect(master); } ];   // эхо для гитары   // осень: плавающий ветер + шуршание
 function rustle(){ if (!ac) return; const t0 = ac.currentTime; let d = 0;   // 5–6 коротких перекрывающихся шорохов (~0.4 с)
   for (let i=0;i<5+(Math.random()<.5 ? 1 : 0);i++){ const t = t0+d, s = ac.createBufferSource(), hp = ac.createBiquadFilter(), bp = ac.createBiquadFilter(), g = ac.createGain();
     s.buffer = nbuf(); hp.type = "highpass"; hp.frequency.value = 1200; bp.type = "bandpass"; bp.frequency.value = 2400+Math.random()*2100; bp.Q.value = 1.5;
@@ -995,7 +1085,7 @@ function rustle(){ if (!ac) return; const t0 = ac.currentTime; let d = 0;   // 5
     s.connect(hp); hp.connect(bp); bp.connect(g); g.connect(master); s.start(t,Math.random()); s.stop(t+.14); d += .035+Math.random()*.03; } }
 function startTheme(i){ const c = cur = { i, g:ac.createGain(), n:[], on:1 }, th = TH[i], t = ac.currentTime;
   c.g.gain.setValueAtTime(0,t); c.g.gain.linearRampToValueAtTime(1,t+.5); c.g.connect(master); AM[i](c);
-  const loop = () => { if (!c.on) return; let u = ac.currentTime+.05, w = u; (th.bass || []).forEach(([f,b]) => { tone(c.g,f,w,b,"sine",.05); w += b; });
+  const loop = () => { if (!c.on) return; let u = ac.currentTime+.05, w = u; (th.bass || []).forEach(([f,b]) => { tone(c.g,f,w,b,"sine",.05); w += b; }); let w2 = u; (th.ch || []).forEach(([fs,b]) => { fs.forEach(f => tone(c.g,f,w2,b,"triangle",.028)); w2 += b; });
     th.m.forEach(([f,b]) => { if (f){ const d = b*th.bt*(th.box ? 1.8 : 1.05); tone(c.g,f,u,d,th.ty,th.v); if (th.box) tone(c.g,f*2,u,d*.6,"triangle",.025); } u += b*th.bt; });
     c.t1 = setTimeout(loop,(u-ac.currentTime+(th.gap ?? th.bt*2))*1000); }; loop(); }
 function killTheme(c){ c.on = 0; clearTimeout(c.t1); clearTimeout(c.t2); c.n.forEach(n => { try { n.stop(); } catch(e){} }); c.g.disconnect(); }
@@ -1022,9 +1112,36 @@ $("mute").onclick = () => { muted = !muted; master.gain.value = muted ? 0 : .6; 
 /* =====================================================================
    ЧАСТЬ 7. СТАРТ, КАМЕРА, ЦИКЛ ОТРИСОВКИ
    ===================================================================== */
+/* ===== Титульный экран: живой фон, рамка, спрайты, кнопка со звоном ===== */
+const tc = $("tc"), tg = tc.getContext("2d"), tsg = $("ts").getContext("2d"); tsg.imageSmoothingEnabled = false;
+const tst = Array.from({length:80}, () => [Math.random(),Math.random()*.62,Math.random()*6]), tf = Array.from({length:80}, () => ({ x:Math.random(), y:Math.random(), s:.025+Math.random()*.06, z:1+(Math.random()*2|0), p:Math.random()*6 })), tfl = Array.from({length:26}, () => ({ x:Math.random(), y:.5+Math.random()*.42, p:Math.random()*6 }));   // звёзды, снег, светлячки
+function titleHero(g,h,L,x,y){ const b = HC.getContext("2d"); b.clearRect(0,0,24,34); ctx = b; drawHero({ ...h, x:12, y:30 },L); ctx = c0; olc(HC,"#1b1b2b"); g.drawImage(HC,x-12,y-30); }   // герои на титульной карточке
+let tlast = performance.now();
+function titleLoop(now){ if ($("start").style.display === "none") return; const dt = Math.min(.05,(now-tlast)/1000); tlast = now; const t = now/1000, W = Math.ceil(innerWidth/3), H = Math.ceil(innerHeight/3);
+  if (tc.width !== W || tc.height !== H){ tc.width = W; tc.height = H; tg.imageSmoothingEnabled = false; }
+  const F = (x,y,w,h,c) => { tg.fillStyle = c; tg.fillRect(Math.round(x),Math.round(y),w,h); };
+  for (let y=0;y<H;y+=3) F(0,y,W,3,mix("#060a22","#2a3770",Math.pow(y/H,1.3)));   // ночное небо
+  tst.forEach(([a,b,p]) => F(a*W,b*H,1,1,((t*2+p)|0)%3 ? "#fff" : "#7d89c9"));   // мерцающие звёзды
+  const mg = tg.createRadialGradient(W*.8,H*.13,3,W*.8,H*.13,40); mg.addColorStop(0,"rgba(255,244,200,.35)"); mg.addColorStop(1,"rgba(255,244,200,0)"); tg.fillStyle = mg; tg.fillRect(W*.8-40,H*.13-40,80,80); F(W*.8-4,H*.13-4,8,8,"#f4f0d0"); F(W*.8-3,H*.13-5,6,10,"#f4f0d0");   // луна
+  for (let L=0;L<2;L++) for (let x=L*4;x<W+8;x+=9){ const h = 16+((x*7+L*5)%9)*2+L*6, base = H-6; for (let r=0;r<h;r+=3){ const w = 2+r*.6; F(x-w/2,base-h+r,w,3,L ? "#0a1230" : "#0f1a3e"); } }   // силуэты ёлок
+  F(0,H-6,W,6,"#14204a"); F(0,H-6,W,1,"#3b4a86");
+  tg.globalCompositeOperation = "lighter"; const gg = tg.createRadialGradient(W/2,H*.5,10,W/2,H*.5,H*.65); gg.addColorStop(0,"rgba(255,190,110,.14)"); gg.addColorStop(1,"rgba(255,190,110,0)"); tg.fillStyle = gg; tg.fillRect(0,0,W,H); tg.globalCompositeOperation = "source-over";   // мягкое свечение
+  tf.forEach(f => { f.y += f.s*dt; f.x += Math.sin(t+f.p)*.0005; if (f.y > 1){ f.y = 0; f.x = Math.random(); } F(f.x*W,f.y*H,f.z,f.z,"#fff"); });   // снег
+  tfl.forEach(f => { const a = .45+.45*Math.sin(t*2+f.p), x = (f.x+Math.sin(t*.4+f.p)*.03)*W, y = (f.y+Math.cos(t*.3+f.p)*.02)*H; tg.globalAlpha = a*.25; F(x-2,y-2,5,5,"#ffe27a"); tg.globalAlpha = a; F(x,y,2,2,"#fff3a0"); tg.globalAlpha = 1; });   // светлячки
+  tsg.clearRect(0,0,96,56); titleHero(tsg,{ dir:"d", moving:false },LOOK.winter.m,36,52+Math.round(Math.sin(t*3)),); titleHero(tsg,{ dir:"d", moving:false },LOOK.winter.z,58,52+Math.round(Math.sin(t*3+1.2)));   // Маша и Женя покачиваются
+  tsg.fillStyle = "#d8352f"; const hy = 5+Math.round(Math.sin(t*4)*2); [[1,0,2,1],[4,0,2,1],[0,1,7,2],[1,3,5,1],[2,4,3,1],[3,5,1,1]].forEach(([a,b,w,h]) => tsg.fillRect(44+a,hy+b,w,h));   // сердечко над героями
+  requestAnimationFrame(titleLoop); }
+requestAnimationFrame(titleLoop);
+function startChime(){ const t = ac.currentTime; [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i) => { tone(master,f,t+i*.11,.9,"sine",.12); tone(master,f*2,t+i*.11,.5,"triangle",.04); }); }   // звон при запуске
+/* ===== Полноэкранный баннер квеста при первом входе в сезон ===== */
+const INTRO = [["ЗИМА","Переобуйтесь в коньки у катка, соберите ледяные сердечки на озере и откройте сундуки"],["ВЕСНА","Посадите и полейте цветы на грядке, соберите букет и поставьте его в вазу"],["ЛЕТО","Возьмите корзинку, соберите ягоды в оранжерее и устройте пикник на пледе"],["ОСЕНЬ","Зажгите тыквы факелом, соберите грибы в корзинку и развесьте их сушиться"],["ДЕКАБРЬ","Нарядите большую новогоднюю ёлку и откройте сундук у ёлки"]];
+const introShown = [0,0,0,0,0], questCompleted = [0,0,0,0,0]; let intro = 0, introT;   // состояние по сезонам
+function showIntro(z){ const e = $("intro"); $("itT").textContent = INTRO[z][0]; $("itG").textContent = INTRO[z][1]; e.style.display = "flex"; void e.offsetWidth; e.style.opacity = 1; intro = 1; modal = true; target = null; joy = null; clearTimeout(introT); introT = setTimeout(hideIntro,3300); }   // пауза управления на время баннера
+function hideIntro(){ if (!intro) return; intro = 0; clearTimeout(introT); const e = $("intro"); e.style.opacity = 0; modal = false; setTimeout(() => { if (!intro) e.style.display = "none"; },650); }
+$("intro").onclick = hideIntro;
 const gar = $("garland"); for (let i=0;i<22;i++){ const e = document.createElement("i"); e.style.animationDelay = (i%2?"-.6s":"0s"); gar.appendChild(e); }
 $("go").onclick = () => {
-  ac = new (window.AudioContext||window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = .6; master.connect(ac.destination);
+  ac = new (window.AudioContext||window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = .6; master.connect(ac.destination); startChime();
   want = 0; startTheme(0); $("mute").style.display = "block"; $("kb").style.display = "flex"; $("kb").onclick = hug; show("start",false); modal = false; started = 1;
 };
 let S = 3;
@@ -1051,7 +1168,7 @@ function layer(a,lo,hi,dt,col,sw){
 let last = performance.now();
 function frame(now){
   const dt = Math.min(.05,(now-last)/1000); last = now; T += dt; update(dt); spr += ((h1.x > 476 && h1.x < 2022 ? 1 : 0)-spr)*Math.min(1,dt*1.6); sum += ((h1.x > 1004 && h1.x < 1522 ? 1 : 0)-sum)*Math.min(1,dt*1.6); aut += ((h1.x > 1522 && h1.x < 2022 ? 1 : 0)-aut)*Math.min(1,dt*1.6); hudUpdate();
-  const W = cv.width, H = cv.height;                 // камера следует за героем; если экран больше мира — центрируем
+  const W = cv.width, H = cv.height; if (CS){ csFrame(dt,W,H); requestAnimationFrame(frame); return; }                 // камера следует за героем; если экран больше мира — центрируем
   camX = WW<=W ? -(W-WW)/2 : Math.max(0,Math.min(WW-W,h1.x-W/2));
   camY = WH<=H ? -(H-WH)/2 : Math.max(0,Math.min(WH-H,h1.y-H/2));
   camX = Math.round(camX); camY = Math.round(camY);
@@ -1062,7 +1179,7 @@ function frame(now){
   AUT.forEach(t => items.push([t[1],() => drawLeaf(t[0],t[1],AC[t[2]],AC[(t[2]+1)%3])])); PILE.forEach(p => items.push([p.y,() => drawPile(p)]));
   TREES2.forEach(t => items.push([t[1],() => drawTree(t[0],t[1])])); ORN.forEach(o => items.push([o.y,() => drawOrn(o)]));
   BXS.forEach(b => items.push([b[1],() => drawBush(b[0],b[1],G.s2,G.k,C.snow3)])); BXA.forEach(b => items.push([b[1],() => drawBush(b[0],b[1],G.a2,G.o,G.r)]));
-  QI.forEach(i => i.q === 'a' || i.got || items.push([i.y,() => drawQI(i,i.x,i.y)])); items.push([FIRE.y,drawFire],[VASE.y,drawVase],[BLK.y-14,drawBlk],[BRZ.y,drawBrz]); items.push([TREE.y,drawXmas],[PANEL.y,drawPanel]);
+  QI.forEach(i => i.q === 'a' || i.got || items.push([i.y,() => drawQI(i,i.x,i.y)])); items.push([FIRE.y,drawFire],[VASE.y,drawVase],[BLK.y-14,drawBlk],[BRZ.y,drawBrz]); items.push([TREE.y,drawXmas],[PANEL.y,drawPanel],[PT.y,drawPortal]);
   items.push([182,drawRinkTop],[220,drawSkateBench],[228,() => drawRinkSide(240,182,228)],[290,() => drawRinkSide(240,258,290)],[290,() => drawRinkSide(408,182,290)],[292,drawRinkBot]);
   ICE_STARS.forEach(s => items.push([s.y,() => drawIceStar(s)]));
   items.push([FBED.y,drawFBed],[WCAN.y,drawWCan],[BSK.y,drawBsk],[GH.y+26,drawGHBack],[GH.y+GH.h,drawGHFront],[GH.y+GH.h+2,drawGHRoof]);
@@ -1077,7 +1194,7 @@ function frame(now){
   ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = "rgba(255,170,80,"+(.07*sum+.05*aut)+")"; ctx.fillRect(camX,camY,W,H);   // тёплое летнее солнце
   ctx.globalCompositeOperation = "lighter";
   LAMPS.forEach(l => glow(l[0],l[1]-16,l[0] > 2240 && l[0] < 2360 ? 18 : 36,(.19+.02*Math.sin(T*3+l[0]))*(l[0] > 1520 && l[0] < 2020 ? 1 : 1-spr))); GATE.forEach(g => glow(g[0],g[1]-28,26,.18*(1-.5*spr)));
-  CHESTS.forEach(c => glow(c.x,c.y-4,26,c.m === 11 ? (c.open ? .1 : .18) : c.open ? .28 : .55)); ORN.forEach(o => o.got || glow(o.x,o.y,16,.45)); QI.forEach(i => i.q === 'a' || i.got || glow(i.x,i.y,12,.35));
+  CHESTS.forEach(c => c.gone || glow(c.x,c.y-4,26,c.m === 11 ? (c.open ? .1 : .18) : c.open ? .28 : .55)); ORN.forEach(o => o.got || glow(o.x,o.y,16,.45)); QI.forEach(i => i.q === 'a' || i.got || glow(i.x,i.y,12,.35));
   ICE_STARS.forEach(s => s.got || glow(s.x,s.y,16,.38)); if (!SU.st) glow(BSK.x,BSK.y-6,14,.3); if (SB.st === 1 && !SB.can) glow(WCAN.x,WCAN.y-4,14,.35); if (SB.st === 4) glow(FBED.x,FBED.y-6,26,.28);
   if (TORCH && tp) glow(tp[0],tp[1]-4,34,.2+.03*Math.sin(T*12)); glow(BRZ.x,BRZ.y-18,50,.2+.02*Math.sin(T*10)); if (QS.w.st) glow(FIRE.x,FIRE.y-6,66,.2+.02*Math.sin(T*11));
   if (Q.lit) GAR.forEach(([ax,ay],j) => { if (bulbFree(ax,ay) && (j+(T*6|0))%3) glow(TREE.x+ax+1,TREE.y+ay+1,8,.2+.03*Math.sin(T*7+j)); });
@@ -1102,7 +1219,7 @@ function frame(now){
     ctx.beginPath(); pts(c).forEach((p,i) => i ? ctx.lineTo(p[0],p[1]-2) : ctx.moveTo(p[0],p[1]-2)); ctx.stroke(); ctx.setLineDash([]); }
   if (target){ R(target[0]-2,target[1]-1,5,1,C.gold); R(target[0],target[1]-3,1,5,C.gold); }   // метка клика
   ctx.restore();
-  layer(snow,0,468,dt,"#fff",0); layer(petals,476,996,dt,"#f7a8c4",1); layer(pol,1004,1512,dt,"#ffe27a",0); flies(dt); AC.forEach((c,i) => layer(lv[i],1528,2008,dt,c,1)); layer(snow2,2030,WW,dt,"#fff",0); vig(W,H); storm(W,H);
+  layer(snow,0,468,dt,"#fff",0); layer(petals,476,996,dt,"#f7a8c4",1); layer(pol,1004,1512,dt,"#ffe27a",0); flies(dt); AC.forEach((c,i) => layer(lv[i],1528,2008,dt,c,1)); layer(snow2,2030,WW,dt,"#fff",0); vig(W,H); storm(W,H); flash(W,H);
   if (joy && joy.dx !== undefined){ const r = cv.getBoundingClientRect();          // кольцо джойстика
     ctx.strokeStyle = "#fff8"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc((joy.ox-r.left)/S,(joy.oy-r.top)/S,14,0,7); ctx.stroke();
     R((joy.dx-r.left)/S-2,(joy.dy-r.top)/S-2,4,4,"#ffd54acc"); }
