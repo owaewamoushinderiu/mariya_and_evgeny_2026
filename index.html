@@ -54,18 +54,21 @@ html,body{height:100%;margin:0;background:var(--bg);overflow:hidden;touch-action
 .modal{background:rgba(5,8,20,.8);display:none;padding:12px}
 .card{background:var(--paper);color:var(--ink);border:4px solid #000;box-shadow:6px 6px 0 var(--line);padding:14px;max-width:360px;width:100%;box-sizing:border-box;text-align:center}
 .card h2{font-size:13px;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px}
-.grid b{font-size:8px;opacity:.6}
-.d{font-family:inherit;font-size:10px;aspect-ratio:1;border:2px solid #0002;background:#0001;color:#0006;padding:0}
-.d.y{background:var(--gold);border-color:#000;color:#000;cursor:pointer;animation:pl 1s steps(2) infinite}
-@keyframes pl{50%{background:#ffe27a}}
-.pol{background:#fff;padding:12px 12px 14px;box-shadow:0 6px 0 #0005,0 0 0 2px #ccc;transform:rotate(-2.5deg);width:min(300px,82vw)}
-.pol .m{width:100%;aspect-ratio:1;background:#222;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.pol .m img,.pol .m video{width:100%;height:100%;object-fit:cover;display:block}
+.pol{background:#fff;padding:12px;box-shadow:0 6px 0 #0005,0 0 0 2px #ccc;transform:rotate(-2.5deg);width:min(300px,calc(100vw - 140px))}
+.pol .m{width:100%;aspect-ratio:1;background:#111;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.pol .m img,.pol .m video{width:100%;height:100%;object-fit:contain;display:block}
 .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#fff8;font-size:9px;line-height:1.8;padding:12px;box-sizing:border-box;
  background:repeating-conic-gradient(#2b3a6b 0 25%,#243160 0 50%) 0 0/16px 16px}
-.cap{font-family:Caveat,cursive;font-size:26px;color:#222;margin:10px 0 0;line-height:1.1;min-height:28px}
-.dt{font-family:Caveat,cursive;font-size:20px;color:#777;margin-top:4px}
+#gcard{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:440px}
+#gh{display:flex;justify-content:space-between;align-items:center;width:min(340px,92vw);color:#fff;font-size:11px}
+#gT{color:var(--gold);text-shadow:2px 2px 0 #000}
+#gw{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.gb{width:48px;height:64px;font-family:inherit;font-size:30px;line-height:1;background:var(--ink);color:var(--gold);border:3px solid var(--gold);box-shadow:3px 3px 0 #000;touch-action:manipulation;cursor:pointer;padding:0;flex:none}
+.gb:active{transform:translateY(2px)}
+#gd{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:8px}
+#gd i{width:8px;height:8px;background:#fff4;border:1px solid #000}
+#gd i.on{background:var(--gold)}
+#gal .btn{touch-action:manipulation}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);background:var(--ink);color:#fff;border:2px solid var(--gold);font-size:9px;line-height:1.7;padding:10px 12px;display:none;z-index:6;max-width:90vw;text-align:center}
 </style>
 </head>
@@ -89,19 +92,18 @@ html,body{height:100%;margin:0;background:var(--bg);overflow:hidden;touch-action
   </div>
 </div>
 
-<div id="cal" class="ov modal"><div class="card">
-  <h2 id="calT"></h2><div class="grid" id="calG"></div>
-  <button class="btn" id="calX">Закрыть</button>
+<div id="gal" class="ov modal"><div id="gcard">
+  <div id="gh"><span id="gT"></span><span id="gC"></span></div>
+  <div id="gw"><button class="gb" id="gPrev" aria-label="Назад">‹</button><div class="pol" id="gpol"><div class="m" id="gm"></div></div><button class="gb" id="gNext" aria-label="Вперёд">›</button></div>
+  <button class="btn" id="gu" style="display:none">Включить звук</button>
+  <div id="gd"></div>
+  <button class="btn" id="gX">Закрыть</button>
 </div></div>
 
 <div id="fin2" class="ov modal" style="z-index:12;padding:0;background:#070b1f"><canvas id="fc" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
   <h1 style="position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:0;right:0;margin:0;padding:0 10px;text-align:center;color:var(--gold);font-size:clamp(11px,3.4vw,22px);line-height:1.7;text-shadow:3px 3px 0 #a3262a">С Новым 2027 годом!<br>Женя + Маша ❤️</h1>
-  <button class="btn" id="fb" style="position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 16px)">Вернуться на карту</button></div>
+  <button class="btn" id="fb" style="position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 16px)">В зал</button></div>
 <div id="quiz" class="ov modal"><div class="card"><h2 id="qT"></h2><div id="qB"></div><p id="qM" style="margin:6px 0 0;font-size:9px;line-height:1.6;color:#d8352f;min-height:14px"></p></div></div>
-<div id="polv" class="ov modal"><div class="pol" id="pol"></div>
-  <button class="btn" id="polX" style="margin-top:22px">← Назад</button>
-</div>
-
 <script>
 /* ===== НАСТРОЙКИ ТЕКСТОВ — МЕНЯЙ ЗДЕСЬ ===== */
 const CFG = {
@@ -111,90 +113,30 @@ const CFG = {
     6: { q: "Какой мой любимый фильм, просмотренный нами вместе?", a: ["Семь", "Майкл", "Великолепный Марти"], ok: 2 },   // июль
     9: { q: "Когда у тебя день рождения?", a: ["14 октября", "67 ноября", "14 апреля"], ok: 0 } }   // октябрь
 };
-/* =====================================================================
-   ЧАСТЬ 1. ДАННЫЕ — ЗДЕСЬ МЕНЯЕМ ПОДПИСИ И ФОТО
-   Для каждого месяца: days = { номер_дня: { t: "подпись", src: "путь к фото/видео" } }
-   src может быть "photos/jan-01.jpg" или "video/new-year.mp4" (mp4/webm → видео).
-   Пока src пустой — показывается заглушка «Здесь будет фото».
-   ===================================================================== */
+/* ===== ГАЛЕРЕЯ ПО МЕСЯЦАМ: впиши имена файлов, путь = "photos/" + folder + "/" + file (видео — .mp4 / .webm / .mov) ===== */
+const seq = (n, ext = "jpg") => Array.from({ length: n }, (_, i) => (i + 1) + "." + ext);
+const MEDIA = {
+0:  { folder: "january",   files: seq(4) },      // 1.jpg … 4.jpg
+1:  { folder: "february",  files: seq(9) },      // 1.jpg … 9.jpg
+2:  { folder: "march",     files: seq(7) },      // 1.jpg … 7.jpg
+3:  { folder: "april",     files: seq(6) },      // 1.jpg … 6.jpg
+4:  { folder: "may",       files: seq(13) },     // 1.jpg … 13.jpg
+5:  { folder: "june",      files: seq(8) },      // 1.jpg … 8.jpg
+6:  { folder: "july",      files: ["1.mp4"] },   // только видео 1.mp4
+7:  { folder: "august",    files: seq(9) },      // 1.jpg … 9.jpg
+8:  { folder: "september", files: seq(4) },      // 1.jpg … 4.jpg
+9:  { folder: "october",   files: seq(8) },      // 1.jpg … 8.jpg
+10: { folder: "november",  files: seq(3) } };    // 1.jpg … 3.jpg (декабрь 11 — портал)
 const YEAR = 2026;
 const NAMES = { hero1: "Женя", hero2: "Маша" };
 const MONTHS = ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
 const GEN = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
-const CAL = {
-  0: { days: {
-    1:  { t: "Подпись к 1 января", src: "" },
-    9:  { t: "Подпись к 9 января", src: "" },
-    17: { t: "Подпись к 17 января", src: "" },
-    25: { t: "Подпись к 25 января", src: "" }
-  }},
-  1: { days: {
-    5:  { t: "Подпись к 5 февраля", src: "" },
-    14: { t: "Подпись к 14 февраля", src: "" },
-    22: { t: "Подпись к 22 февраля", src: "" }
-  }},
-  // МАРТ 2026 (весна): число: { t: "подпись", src: "путь к фото или видео" }
-  2: { days: {
-    3:  { t: "Подпись к 3 марта", src: "" },
-    14: { t: "Подпись к 14 марта", src: "" },
-    27: { t: "Подпись к 27 марта", src: "" }
-  }},
-  // АПРЕЛЬ 2026
-  3: { days: {
-    4:  { t: "Подпись к 4 апреля", src: "" },
-    12: { t: "Подпись к 12 апреля", src: "" },
-    23: { t: "Подпись к 23 апреля", src: "" }
-  }},
-  // МАЙ 2026
-  4: { days: {
-    1:  { t: "Подпись к 1 мая", src: "" },
-    9:  { t: "Подпись к 9 мая", src: "" },
-    20: { t: "Подпись к 20 мая", src: "" }
-  }},
-  // ИЮНЬ 2026 (лето): число: { t: "подпись", src: "путь к фото или видео" }
-  5: { days: {
-    2:  { t: "Подпись к 2 июня", src: "" },
-    13: { t: "Подпись к 13 июня", src: "" },
-    28: { t: "Подпись к 28 июня", src: "" }
-  }},
-  // ИЮЛЬ 2026
-  6: { days: {
-    4:  { t: "Подпись к 4 июля", src: "" },
-    15: { t: "Подпись к 15 июля", src: "" },
-    26: { t: "Подпись к 26 июля", src: "" }
-  }},
-  // АВГУСТ 2026
-  7: { days: {
-    3:  { t: "Подпись к 3 августа", src: "" },
-    14: { t: "Подпись к 14 августа", src: "" },
-    30: { t: "Подпись к 30 августа", src: "" }
-  }},
-  // СЕНТЯБРЬ 2026 (осень): число: { t: "подпись", src: "путь к фото или видео" }
-  8: { days: {
-    1:  { t: "Подпись к 1 сентября", src: "" },
-    12: { t: "Подпись к 12 сентября", src: "" },
-    27: { t: "Подпись к 27 сентября", src: "" }
-  }},
-  // ОКТЯБРЬ 2026
-  9: { days: {
-    5:  { t: "Подпись к 5 октября", src: "" },
-    16: { t: "Подпись к 16 октября", src: "" },
-    31: { t: "Подпись к 31 октября", src: "" }
-  }},
-  // НОЯБРЬ 2026
-  10: { days: {
-    2:  { t: "Подпись к 2 ноября", src: "" },
-    14: { t: "Подпись к 14 ноября", src: "" },
-    25: { t: "Подпись к 25 ноября", src: "" }
-  }}
-};
-
 /* Внешний вид героев — меняй цвета здесь */
 const M0 = { hair:"#3b2418", hl:"#5a3a26", back:12, t:2, pants:"#26262f", lw:3, shoe:"#111" }, Z0 = { hair:"#4a2c1a", v:1, t:3, pants:"#0f0f14", lw:3, shoe:"#111", sole:"#fff" };
 const SP = { m:{ ...M0, hair:"#6b4423", hl:"#8a5a30", coat:"#c9cbd1", fz:"#eceef2", f:1, fl:7, lw:2, pants:"#2b2b38", sc:"#7a1f33", sc2:"#1b1b22", hang:1 },
              z:{ ...Z0, hair:"#7a4a2a", coat:"#17171d", st:"#fff", hood:"#2a2a33", zip:"#8a8a93", pants:"#1f2330" } };   // весна = осень
 const LOOK = {
-  winter:{ m:{ ...M0, coat:"#17171d", ol:"#8a909e", ln:"#2d2d38", f:1 }, z:{ ...Z0, coat:"#15151b", ln:"#2c2c36", f:1, hood:"#23232c" } },
+  winter:{ m:{ ...M0, coat:"#17171d", ln:"#2d2d38", zip:"#6b7080", f:1, bev:1, tx:1, cl:"#4a4a58" }, z:{ ...Z0, coat:"#15151b", ln:"#2c2c36", f:1, hood:"#23232c" } },
   spring:SP, autumn:SP,
   summer:{ m:{ ...M0, coat:"#f4b8c8", vs:"#fff", th:5, sd:"#d98ba4", fl:5, lw:2, sk:2, pants:"#2f2f3c", shoe:"#f2f2f2", sole:"#bdbdbd" }, z:{ ...Z0, hair:"#7a4a2a", coat:"#17171d", pants:"#4a4e57", gl:1 } } };
 const ss = x => x < 474 || x > 2024 ? "winter" : x < 1002 ? "spring" : x < 1522 ? "summer" : "autumn";   // сезон по координате
@@ -232,7 +174,7 @@ const GH_BUSHES = [{ x:1054, y:108, got:0 }, { x:1110, y:108, got:0 }, { x:1054,
 const mkq = (q,a) => a.map(([x,y],k) => ({ x, y, q, k, got:0 }));   // предметы квестов: w — хворост, a — тыквы
 const QI = [...mkq('w',[[85,190],[170,70],[295,72],[415,105]]), ...mkq('a',[[1610,160],[1700,236],[1860,236],[1990,236]])];
 const QD = [   // k — ключ в QS, n — сколько собрать, at — точка сдачи, t — баннер зоны
-  { k:'w', t:'Зима: Растопи замок у ворот и покатайся на катке!', lab:'Хворост', n:4, sub:'Разжги костёр у ворот', run:'Лёд тает…', at:FIRE },
+  { k:'w', t:'Зима: Растопи замок у ворот и покатайся на катке!', lab:'Хворост', n:4, sub:'Разожги костёр у ворот', run:'Лёд тает…', at:FIRE },
   { k:'s', t:'Весна: Вырасти цветы на грядке для вазы!', lab:'Цветы', n:5, sub:'Поставь букет в вазу', run:'Ветки расступаются…', at:VASE },
   { k:'u', t:'Лето: Собери ягоды в оранжерее для пикника!', lab:'Ягоды', n:4, sub:'Отнеси корзинку на плед', run:'Пикник накрыт!', at:BLK },
   { k:'a', t:'Осень: Зажги 4 тыквы у тропинки!', lab:'Тыквы', n:4, sub:'', run:'Тыквы горят!', at:null } ];
@@ -401,7 +343,7 @@ const qs = () => { if (zn(h1.x) > 3){ const c = CHESTS.find(c => c.m === 11);
   const z = zn(h1.x), d = QD[z], u = QS[d.k], ct = "Сундуки: "+ZC[z].filter(i => CHESTS[i].open).length+"/"+ZC[z].length;
   if (go(d.k)) return "Ворота открыты!";
   if (z === 0){
-    const fp = u.st === 2 ? "Костёр ✓" : u.st ? d.run : u.n < d.n ? "Хворост: "+u.n+"/4" : "Разжги костёр";
+    const fp = u.st === 2 ? "Костёр ✓" : u.st ? d.run : u.n < d.n ? "Хворост: "+u.n+"/4" : "Разожги костёр";
     const ip = u.ice >= 3 ? "Каток ✓" : "Каток: "+u.ice+"/3";
     return fp+" | "+ip+" | "+ct;
   }
@@ -645,18 +587,18 @@ function crack(){ if (!ac) return; const t = ac.currentTime, s = ac.createBuffer
   s.buffer = nbuf(); f.type = "highpass"; f.frequency.value = 900; g.gain.setValueAtTime(.3,t); g.gain.exponentialRampToValueAtTime(.001,t+.35); s.connect(f); f.connect(g); g.connect(master); s.start(t,Math.random()); s.stop(t+.4);
   tone(master,110,t,.3,"square",.07); tone(master,880,t+.02,.25,"triangle",.05); }
 function flash(W,H){ let a = Math.max(0,1-(T-FL)/.35)*.8; if (FALL) a = Math.max(a,Math.pow(Math.min(1,(T-FALL.t)/1.4),2)); if (a > 0){ ctx.globalAlpha = a; R(0,0,W,H,FALL ? "#e8dcff" : "#fff"); ctx.globalAlpha = 1; } }   // вспышка и переход при падении
-function startCS(q){ PGRACE = T+1.5; CS = { quick:q ? 1 : 0, qi:0, t:T, b:null, d:[], st:Array.from({length:110}, () => [rr(),rr(),rr()*6]), m:0, c0:0, free:0, lock:0, ch:null, fin:0, fd:0 }; modal = true; target = null; joy = null; $("hud").style.display = "none"; $("kb").style.display = "none"; sfx();   // кат-сцена: управление отключено
+function startCS(q){ PGRACE = T+1.5; stopInput(); CS = { quick:q ? 1 : 0, qi:0, t:T, b:null, d:[], st:Array.from({length:110}, () => [rr(),rr(),rr()*6]), m:0, c0:0, free:0, lock:0, ch:null, fin:0, fd:0 }; modal = true; target = null; joy = null; $("hud").style.display = "none"; $("kb").style.display = "none"; sfx();   // кат-сцена: управление отключено
   if (ac && cur){ const t = ac.currentTime, c = cur; c.g.gain.cancelScheduledValues(t); c.g.gain.setValueAtTime(c.g.gain.value,t); c.g.gain.linearRampToValueAtTime(0,t+1); setTimeout(() => killTheme(c),1100); } clearTimeout(swT); cur = null; want = -1; }
 function spawnSafe(){ const a = [[0,34],[-12,36],[12,36],[0,46],[-24,32],[24,32],[0,-44]].map(([x,y]) => [PT.x+x,PT.y+y]).filter(([x,y]) => !blocked(x,y) && Math.hypot(x-PT.x,y-PT.y) >= 26);   // свободные клетки тропинки рядом с порталом, вне столбов, ёлки и сугробов
   const [p,q] = [a[0] || [PT.x,PT.y+40], a[1] || [(a[0] || [PT.x,PT.y+40])[0]+12,(a[0] || [PT.x,PT.y+40])[1]+8]]; h1.x = p[0]; h1.y = p[1]; h2.x = q[0]; h2.y = q[1]; }
-function exitCS(){ $("hud").style.display = ""; $("kb").style.display = "flex"; if (cur){ killTheme(cur); cur = null; } clearTimeout(swT); want = -1; CS = null; BR = null; FALL = null; modal = false; joy = null; target = null; spawnSafe(); PGRACE = T+1.5;   // портал в Декабре остаётся навсегда
+function exitCS(){ stopInput(); $("hud").style.display = ""; $("kb").style.display = "flex"; if (cur){ killTheme(cur); cur = null; } clearTimeout(swT); want = -1; CS = null; BR = null; FALL = null; modal = false; joy = null; target = null; spawnSafe(); PGRACE = T+1.5;   // портал в Декабре остаётся навсегда
    h1.moving = h2.moving = false; h1.dir = h2.dir = "d"; K.on = 0; }   // назад в декабрь, зимняя музыка вернётся сама
-function openHall(){ const c = CS; if (!c.ch.open){ c.ch.open = 1; HOPEN = 1; for (let i=0;i<16;i++) c.d.push({ x:c.ch.x+(rr()-.5)*10, y:c.ch.y-6, vx:(rr()-.5)*40, vy:-20-rr()*30, a:0, l:1.2, s:3 }); }   // последний сундук → «Сердце из фото» (можно открыть снова)
+function openHall(){ stopInput(); const c = CS; c.ch.near = 1; if (!c.ch.open){ c.ch.open = 1; HOPEN = 1; for (let i=0;i<16;i++) c.d.push({ x:c.ch.x+(rr()-.5)*10, y:c.ch.y-6, vx:(rr()-.5)*40, vy:-20-rr()*30, a:0, l:1.2, s:3 }); }   // последний сундук → «Сердце из фото» (можно открыть снова)
   c.lock = 1; c.fin = T; c.fd = 0; target = null; joy = null; h1.moving = h2.moving = false; sfx(); chime(); }
-function csPtr(e){ const c = CS; if (!c.free || c.lock) return; cv.setPointerCapture(e.pointerId); const r = cv.getBoundingClientRect(), x = (e.clientX-r.left)/r.width*cv.width, y = (e.clientY-r.top)/r.height*cv.height;
+function csPtr(e){ const c = CS; if (!c.free || c.lock) return; if (e.pointerType === "touch" && joy && e.pointerId !== joy.id) return; cv.setPointerCapture(e.pointerId); activePtrId = e.pointerId; const r = cv.getBoundingClientRect(), x = (e.clientX-r.left)/r.width*cv.width, y = (e.clientY-r.top)/r.height*cv.height;
   if (Math.hypot(x-c.ch.x,y-c.ch.y+6) < 14 && Math.hypot(h1.x-c.ch.x,h1.y-c.ch.y) < 80){ openHall(); return; }
-  if (e.pointerType === "touch") joy = { ox:e.clientX, oy:e.clientY, x:0, y:0 }; else target = [x,y]; }
-function csMove(dt,W,H){ const k = keys; let dx = (k.ArrowRight||k.d?1:0)-(k.ArrowLeft||k.a?1:0), dy = (k.ArrowDown||k.s?1:0)-(k.ArrowUp||k.w?1:0), wb = Math.round(H*.5);   // ходьба по залу: клавиши, тап, джойстик
+  if (e.pointerType === "touch"){ joy = { ox:e.clientX, oy:e.clientY, x:0, y:0, id:e.pointerId }; target = null; } else target = [x,y]; }
+function csMove(dt,W,H){ stuck(dt,h1); const k = keys; let dx = (k.ArrowRight||k.d?1:0)-(k.ArrowLeft||k.a?1:0), dy = (k.ArrowDown||k.s?1:0)-(k.ArrowUp||k.w?1:0), wb = Math.round(H*.5);   // ходьба по залу: клавиши, тап, джойстик
   if (!dx && !dy && joy){ dx = joy.x; dy = joy.y; }
   if (!dx && !dy && target){ const ex = target[0]-h1.x, ey = target[1]-h1.y, d = Math.hypot(ex,ey); if (d < 2) target = null; else { dx = ex/d; dy = ey/d; } }
   const l = Math.hypot(dx,dy); if (l > 1){ dx /= l; dy /= l; }
@@ -664,18 +606,20 @@ function csMove(dt,W,H){ const k = keys; let dx = (k.ArrowRight||k.d?1:0)-(k.Arr
   if (dx || dy) mv(h1,dx,dy,62*dt); else h1.moving = false;
   const fx = h1.x-h2.x, fy = h1.y-h2.y, fd = Math.hypot(fx,fy); h2.moving = false; if (fd > 15) mv(h2,fx/fd,fy/fd,Math.min(62*dt*(fd>40?1.3:1),fd-14)); }
 function csFrame(dt,W,H){ const c = CS, t = T-c.t, wb = Math.round(H*.5), yf = wb+46, cx = Math.round(W/2);   // секретная локация: окно небоскрёба, прогулка, рука в руке, рушатся здания, затем свободная ходьба
-  if (!c.b){ c.b = []; let x = -4; while (x < W){ const w = 14+(rr()*16|0); c.b.push({ x, w, h:Math.round(wb*(.28+rr()*.62)), s:rr()*99|0, o:0 }); x += w+1+(rr()*3|0); }
+  if (!c.b){ c.b = []; c.bw = W; c.bh = wb; let x = -4; while (x < W){ const w = 14+(rr()*16|0); c.b.push({ x, w, h:Math.round(wb*(.28+rr()*.62)), s:rr()*99|0, o:0 }); x += w+1+(rr()*3|0); }
     [...c.b].sort((a,b) => Math.abs(a.x-cx)-Math.abs(b.x-cx)+(rr()-.5)*60).forEach((b,i) => b.o = i); }
-  if (c.quick && !c.qi){ c.qi = 1; c.m = T; c.c0 = T-99; c.free = 1; c.rpOn = 1; c.ch = { x:W-30, y:wb+40, open:HOPEN, m:99 }; c.rp = { x:Math.round(W*.2)+8, y:H-16 };   // повторный вход: сразу в зал, здания уже обрушены
+  if (c.bw !== W || c.bh !== wb){ const kx = W/c.bw, ky = wb/c.bh; c.b.forEach(b => { b.x *= kx; b.w = Math.max(4,b.w*kx); b.h *= ky; }); c.bw = W; c.bh = wb; }   // поворот экрана: здания пересчитываются, порядок обрушения b.o сохраняется
+  if (c.quick && !c.qi){ c.qi = 1; c.m = T; c.c0 = T-99; c.free = 1; c.rpOn = 1; c.ch = { x:W-30, y:wb+40, open:HOPEN, m:99, near:1 }; c.rp = { x:Math.round(W*.2)+8, y:H-16 };   // повторный вход: сразу в зал, здания уже обрушены
     h1.x = c.rp.x+40; h1.y = H-26; h2.x = h1.x+14; h2.y = H-22; h1.dir = h2.dir = "u"; h1.moving = h2.moving = false; target = null; joy = null; if (ac) startTheme(4); }
   const wk = Math.max(0,Math.min(1,(t-.8)/3.6)), e = wk*wk*(3-2*wk), hold = wk >= 1 && !c.free, mx = W*.1+6+(cx-W*.1-6)*e, my = yf+10-10*e;
   if (wk >= 1 && !c.m){ c.m = T; if (ac) startTheme(4); }   // в момент рукопожатия — Pixies (играет и дальше)
   if (c.m && T-c.m > 1.5 && !c.c0) c.c0 = T;   // через 1.5 с — здания рушатся
   const du = 3.4, sg = Math.max(.3,Math.min(1.2,7.6/Math.max(1,c.b.length-1))), pp = b => c.c0 ? Math.max(0,Math.min(1,(T-c.c0-b.o*sg)/du)) : 0, tEnd = c.c0 + (c.b.length-1)*sg+du+1.5, quake = c.c0 && !c.free && T < tEnd-1.5 &&   // замедлено ~2.3×: здание оседает 3.4 с, всего ≈ 12 с
      c.b.some(b => { const p = pp(b); return p > 0 && p < 1; });
-  if (c.c0 && T > tEnd && !c.free){ c.free = 1; CSDONE = 1; c.ch = { x:W-30, y:wb+40, open:0, m:99 }; h1.x = cx-6; h1.y = yf; h2.x = cx+6; h2.y = yf; h1.dir = h2.dir = "u"; h1.moving = h2.moving = false; target = null; joy = null; FL = T; toast("Управление вернулось — найди сундук у окна",4000); }   // обрушение закончилось → управление и последний сундук
+  if (c.c0 && T > tEnd && !c.free){ c.free = 1; CSDONE = 1; c.ch = { x:W-30, y:wb+40, open:0, m:99 }; h1.x = cx-6; h1.y = yf; h2.x = cx+6; h2.y = yf; h1.dir = h2.dir = "u"; h1.moving = h2.moving = false; stopInput(); FL = T; toast("Управление вернулось — найди сундук у окна",4000); }   // обрушение закончилось → управление и последний сундук
   if (c.rpOn) c.rp = { x:Math.round(W*.2)+8, y:H-16 };   // обратный портал внизу зала, у входа
-  if (c.free && !c.lock){ csMove(dt,W,H); if (!c.ch.open && Math.hypot(h1.x-c.ch.x,h1.y-c.ch.y) < 20) openHall();
+  if (c.free){ c.ch.x = W-30; c.ch.y = wb+40; [h1,h2].forEach(h => { h.x = Math.max(14,Math.min(W-14,h.x)); h.y = Math.max(wb+26,Math.min(H-8,h.y)); }); }   // подгонка под поворот экрана
+  if (c.free && !c.lock){ csMove(dt,W,H); const dch = Math.hypot(h1.x-c.ch.x,h1.y-c.ch.y); if (dch > 30) c.ch.near = 0; else if (dch < 20 && !c.ch.near) openHall();   // повторное открытие по подходу
     if (c.rpOn && T > PGRACE && Math.hypot(h1.x-c.rp.x,h1.y-c.rp.y+6) < 16){ FL = T; exitCS(); return; } }   // зашли в портал → назад в Декабрь, зимняя музыка вернётся сама
   if (c.fin && T-c.fin > .8 && !c.fd){ c.fd = 1; show("fin2",true); finale(); }
   ctx.save(); if (quake) ctx.translate(Math.round((rr()-.5)*3),Math.round((rr()-.5)*3));
@@ -698,9 +642,9 @@ function csFrame(dt,W,H){ const c = CS, t = T-c.t, wb = Math.round(H*.5), yf = w
   if (t < .8){ ctx.globalAlpha = 1-t/.8; R(-6,-6,W+12,H+12,"#fff"); ctx.globalAlpha = 1; }
   ctx.restore(); vig(W,H); flash(W,H); }
 function benchAct(){ if (SIT) return true; if (modal || K.on || SK.tr || SB.st === 2 || SU.st === 3) return false; const b = BEN.find(b => Math.hypot(h1.x-b.x,h1.y-b.y+4) < 34); if (!b) return false; sit(b); return true; }   // Пробел / Enter у лавочки
-function sit(b){ SIT = b; target = null; joy = null; h1.x = b.x-5; h1.y = b.y-1; h2.x = b.x+6; h2.y = b.y-1; h1.dir = h2.dir = "d"; h1.moving = h2.moving = false; h1.hop = h2.hop = -2; }
+function sit(b){ SIT = b; stopInput(); h1.x = b.x-5; h1.y = b.y-1; h2.x = b.x+6; h2.y = b.y-1; h1.dir = h2.dir = "d"; h1.moving = h2.moving = false; h1.hop = h2.hop = -2; }
 function stand(){ h1.x = SIT.x-6; h1.y = SIT.y+12; h2.x = SIT.x+6; h2.y = SIT.y+12; h1.hop = h2.hop = 0; SIT = null; }
-function hug(){ if (modal || K.on || SIT || SK.tr || SB.st === 2 || SU.st === 3) return; SK.vx = SK.vy = 0; K.on = 1; K.ph = "run"; K.t = 0; K.s = blocked(h1.x+12,h1.y) ? -1 : 1; target = null; }
+function hug(){ if (modal || K.on || SIT || SK.tr || SB.st === 2 || SU.st === 3) return; stopInput(); K.on = 1; K.ph = "run"; K.t = 0; K.s = blocked(h1.x+12,h1.y) ? -1 : 1; target = null; }
 function kissUpdate(dt){ const s = K.s; K.t += dt;
   if (K.ph === "run"){ const ex = h1.x+12*s-h2.x, ey = h1.y-h2.y, ed = Math.hypot(ex,ey);
     if (ed > 1.5 && K.t < 2.5) h2.moving = step(h2,ex/ed,ey/ed,Math.min(95*dt,ed));
@@ -760,14 +704,17 @@ function drawHero(h,L){                            // 16-бит герой из 
     if (skt){ R(sx,y-1-l,w+1,2,"#eef6ff"); R(sx-1,y+1-l,w+3,1,"#a9dcff"); }   // пиксельные коньки
     else { R(sx,y-1-l,w+1,2,L.shoe); if (L.sole) R(sx,y-l,w+1,1,L.sole); } });
   if (L.ol) R(x-5-f+bx,b-11,10+2*f,9,L.ol);                                    // контур куртки
-  R(x-4-f+bx,b-10,8+2*f,L.th||7,L.coat); if (L.th) R(x-4-f+bx,b-10+L.th,8+2*f,6-L.th,L.pants); if (!L.hood && !L.sc) R(x-1+bx,b-11,3,1,sn);                                             // куртка / рубашка
+  if (L.bev){ const th = 7+(L.tx||0); R(x-3-f+bx,b-10,6+2*f,1,L.coat); R(x-4-f+bx,b-9,8+2*f,th-2,L.coat); R(x-3-f+bx,b-10+th-1,6+2*f,1,L.coat); }   // стройный пуховик: скос плеч и низа, длиннее посадка
+  else R(x-4-f+bx,b-10,8+2*f,L.th||7,L.coat);
+  if (L.th) R(x-4-f+bx,b-10+L.th,8+2*f,6-L.th,L.pants); if (!L.hood && !L.sc && !L.cl) R(x-1+bx,b-11,3,1,sn);                                             // куртка / рубашка
   if (L.ln){ R(x-4-f+bx,b-8,8+2*f,1,L.ln); R(x-4-f+bx,b-6,8+2*f,1,L.ln); }        // стёжка пуховика
   if (L.vs) for (let i=x-3-f+bx;i<x+4+f+bx;i+=2) R(i,b-10,1,L.th||7,L.vs);              // полоска рубашки
   if (L.fz) [[-3,-9],[1,-7],[-2,-5],[2,-9],[0,-6]].forEach(([a,c]) => R(x+a+bx,b+c,1,1,L.fz));   // ворс «тедди»
-  [[x-6-f+bx,0],[x+4+f+bx,1]].forEach(([ax,r]) => { const ext = (r === 1 && rc > 0) || (r === 0 && rc < 0); const rx = ax+(ext?rc:0), ry = b-(ext?10:9);
+  [[x-6-f+bx+(L.at||0),0],[x+4+f+bx-(L.at||0),1]].forEach(([ax,r]) => { const ext = (r === 1 && rc > 0) || (r === 0 && rc < 0); const rx = ax+(ext?rc:0), ry = b-(ext?10:9);
     R(rx,ry,2,4,L.sl||L.coat); if (L.st) R(rx+r,ry,1,4,L.st); if (L.sd) R(rx+1-r,ry,1,4,L.sd); R(rx,ry+4,2,1,sn); });   // руки (тянутся при поджоге)
-  if (L.hood) R(x-5-f+bx,b-12,10+2*f,3,L.hood);                                // капюшон / ворот
-  if (L.zip) R(x+bx,b-10,1,7,L.zip);
+  if (L.hood) R(x-5-f+bx,b-12,10+2*f,3,L.hood);
+  if (L.cl) R(x-3+bx,b-11,6,2,L.cl);   // узкий воротник под подбородком                                // капюшон / ворот
+  if (L.zip) R(x+bx,b-10,1,(L.th||7)+(L.tx||0),L.zip);
   if (L.sc){ R(x-4+bx,b-12,8,2,L.sc); if (L.hang){ R(x-1+bx,b-10,3,8,L.sc); R(x-1+bx,b-7,3,1,L.sc2); R(x-1+bx,b-4,3,1,L.sc2); } }   // шарф
   const u = h.dir === "u";
   R(x-3+hx,b-17,6,6,sn); if (h.blush){ R(x-3+hx,b-14,1,1,C.pink); R(x+2+hx,b-14,1,1,C.pink); }
@@ -786,7 +733,7 @@ function drawHero(h,L){                            // 16-бит герой из 
    ЧАСТЬ 4. ГЕРОИ, ВВОД, ДВИЖЕНИЕ
    ===================================================================== */
 const h1 = { x:40, y:252, dir:"r", moving:false }, h2 = { x:26, y:252, dir:"r", moving:false };
-let target = null, joy = null, modal = true, keys = {}, hoverW = null;
+let target = null, joy = null, modal = true, keys = {}, hoverW = null, activePtrId = null, stk = { t:0, x:0, y:0 };
 function hangBall(wx,wy){
   const dx = Math.round(wx-TREE.x), dy = Math.round(wy-TREE.y);
   if (Q.placed.some(p => Math.hypot(dx-p.dx,dy-p.dy) < 6)){ toast("Тут уже висит шарик!"); return; }
@@ -832,29 +779,35 @@ function step(h,dx,dy,sp){                         // шаг с раздельн
 const toWorld = e => { const r = cv.getBoundingClientRect(); return [(e.clientX-r.left)/r.width*cv.width+camX, (e.clientY-r.top)/r.height*cv.height+camY]; };
 cv.addEventListener("pointerdown", e => {
   if (CS){ csPtr(e); return; }
+  if (e.pointerType === "touch" && joy && e.pointerId !== joy.id) return;   // второй палец не перехватывает джойстик
   if (modal || SK.tr || SB.st === 2 || SU.st === 3) return; const w = toWorld(e), cc = CHESTS.find(c => !c.gone && (c.open || ((CFG.quiz[c.m] || c.m === 11) && Math.hypot(h1.x-c.x,h1.y-c.y) < 90)) && Math.hypot(w[0]-c.x,w[1]-c.y+4) < 14); if (cc){ if (cc.open) reopen(cc); else { cc.near = 1; openChest(cc); } return; }
   if (!K.on && Q.inv.length && onTree(w[0],w[1])){ if (!nearTree()){ toast("Подойди ближе к ёлке!"); target = [TREE.x,TREE.y+18]; return; } hangBall(w[0],w[1]); return; }   // вешаем шарик на выбранное место кроны
   if (!TORCH && QS.a.n < 4 && Math.hypot(w[0]-BRZ.x,w[1]-BRZ.y+10) < 16 && Math.hypot(h1.x-BRZ.x,h1.y-BRZ.y) < 90){ TORCH = 1; whoosh(); toast("Факел взят! Зажги тыквы"); return; }   // тап по жаровне
   const bn = BEN.find(b => Math.hypot(w[0]-b.x,w[1]-b.y+6) < 14); if (bn && !SIT && !K.on && !SK.on && Math.hypot(h1.x-bn.x,h1.y-bn.y+4) < 40){ sit(bn); return; }   // тап по лавочке
   if (Math.hypot(w[0]-h2.x,w[1]-h2.y+8) < 14){ hug(); return; }   // тап по Жене
-  cv.setPointerCapture(e.pointerId);
-  if (e.pointerType === "touch") joy = { ox:e.clientX, oy:e.clientY, x:0, y:0 };   // телефон: плавающий джойстик
+  cv.setPointerCapture(e.pointerId); activePtrId = e.pointerId;
+  if (e.pointerType === "touch"){ joy = { ox:e.clientX, oy:e.clientY, x:0, y:0, id:e.pointerId }; target = null; }   // телефон: плавающий джойстик
   else if (!SK.on && w[0] >= 242 && w[0] <= 408 && w[1] >= 182 && w[1] <= 292) target = [234,243];   // клик по катку ведёт ко входу
   else if (SK.on && w[0] < 245 && h1.x < 474) target = [246,243];   // клик за пределы катка ведёт к выходу
   else target = toWorld(e);                                                        // мышь: «иди сюда», как в MOBA
 });
 cv.addEventListener("pointermove", e => {
   if (e.pointerType !== "touch") hoverW = toWorld(e);
-  if (e.buttons === 0 && e.pointerType !== "touch") return;
-  if (joy){ let dx = e.clientX-joy.ox, dy = e.clientY-joy.oy, d = Math.hypot(dx,dy);
-    if (d > 40){ joy.ox = e.clientX-dx/d*40; joy.oy = e.clientY-dy/d*40; d = 40; }
-    joy.x = d>6 ? dx/Math.max(d,1) : 0; joy.y = d>6 ? dy/Math.max(d,1) : 0; joy.dx = e.clientX; joy.dy = e.clientY; }
-  else if (CS){ if (CS.free && !CS.lock){ const r = cv.getBoundingClientRect(); target = [(e.clientX-r.left)/r.width*cv.width,(e.clientY-r.top)/r.height*cv.height]; } }
+  if (e.pointerType === "touch"){   // сенсорный экран двигает только свой джойстик и никогда не ставит мышиную цель
+    if (joy && e.pointerId === joy.id){ let dx = e.clientX-joy.ox, dy = e.clientY-joy.oy, d = Math.hypot(dx,dy);
+      if (d > 40){ joy.ox = e.clientX-dx/d*40; joy.oy = e.clientY-dy/d*40; d = 40; }
+      joy.x = d>6 ? dx/Math.max(d,1) : 0; joy.y = d>6 ? dy/Math.max(d,1) : 0; joy.dx = e.clientX; joy.dy = e.clientY; }
+    return; }
+  if (e.buttons === 0) return;
+  if (CS){ if (CS.free && !CS.lock){ const r = cv.getBoundingClientRect(); target = [(e.clientX-r.left)/r.width*cv.width,(e.clientY-r.top)/r.height*cv.height]; } }
   else if (!modal) target = toWorld(e);                                            // зажал кнопку и ведёшь курсор
 });
-const endPtr = () => { joy = null; };
-cv.addEventListener("pointerup", endPtr); cv.addEventListener("pointercancel", endPtr); cv.addEventListener("pointerleave", () => { hoverW = null; });
-addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter"){ e.preventDefault(); if (!benchAct() && !hangNearTree() && e.key === " ") hug(); } else if ((e.key === "e" || e.key === "E" || e.key === "у" || e.key === "У") && !modal && !K.on && !SIT){ hangNearTree(); } keys[e.key] = true; target = null; });
+function stopInput(){ joy = null; target = null; keys = {}; SK.vx = SK.vy = 0; stk.t = 0; try { if (activePtrId !== null) cv.releasePointerCapture(activePtrId); } catch (_) {} activePtrId = null; }   // единый сброс ввода (против залипания)
+function stuck(dt,h){ if (!target){ stk.t = 0; stk.x = h.x; stk.y = h.y; return; } if (Math.hypot(h.x-stk.x,h.y-stk.y) < .2) stk.t += dt; else stk.t = 0; stk.x = h.x; stk.y = h.y; if (stk.t > .4){ target = null; stk.t = 0; } }   // цель не ведёт никуда ~0.4 с → сбросить
+const endPtr = e => { if (joy && e.pointerId === joy.id) joy = null; if (e.pointerId === activePtrId){ try { cv.releasePointerCapture(activePtrId); } catch (_) {} activePtrId = null; } };
+addEventListener("pointerup", endPtr); addEventListener("pointercancel", endPtr); addEventListener("blur", stopInput); document.addEventListener("visibilitychange", stopInput); cv.addEventListener("pointerleave", () => { hoverW = null; });
+addEventListener("keydown", e => { if ($("gal").style.display === "flex"){ if (e.key === "Escape") closeGal(); else if (e.key === "ArrowLeft") galGo(-1); else if (e.key === "ArrowRight") galGo(1); return; }   // в галерее Space не трогаем (пауза видео)
+  if (e.key === " " || e.key === "Enter"){ e.preventDefault(); if (!benchAct() && !(!modal && !K.on && !SIT && hangNearTree()) && e.key === " ") hug(); } else if ((e.key === "e" || e.key === "E" || e.key === "у" || e.key === "У") && !modal && !K.on && !SIT){ hangNearTree(); } keys[e.key] = true; target = null; });
 addEventListener("keyup", e => { keys[e.key] = false; });
 
 function update(dt){
@@ -864,6 +817,7 @@ function update(dt){
     if (q > 1.7 && !BR.f){ BR.f = 1; FALL = { t:T }; }
     if (BR.f && T-FALL.t > 1.4){ FALL = null; BR = null; startCS(); } }
   if (PT.on && !modal && !BR && !FALL && !CS && T > PGRACE && Math.hypot(h1.x-PT.x,h1.y-PT.y+8) < 16){ FL = T; startCS(CSDONE); }   // вход в портал Декабря (после первого раза — сразу в зал)
+  if (!CS) stuck(dt,h1);   // страховка: цель не ведёт никуда — сбросить
   if (CS) return;
   let dx = 0, dy = 0;
   if (!modal){
@@ -900,11 +854,11 @@ function update(dt){
         if (Math.random() < .5) P("c",h1.x,h1.y,(Math.random()-.5)*18,-8-Math.random()*12,.35,Math.random()<.5?"#fff":"#bfe4ff",25); } }
     }
     h1.moving = mv;
-    if (h1.x <= 252 && h1.y >= 226 && h1.y <= 258){ SK.tr = { dir:-1, t:0, sfx:0, sx1:h1.x, sy1:h1.y, sx2:h2.x, sy2:h2.y }; target = null; joy = null; }
+    if (h1.x <= 252 && h1.y >= 226 && h1.y <= 258){ SK.tr = { dir:-1, t:0, sfx:0, sx1:h1.x, sy1:h1.y, sx2:h2.x, sy2:h2.y }; stopInput(); }
   } else {
     h1.moving = (dx||dy) && step(h1,dx,dy,62*dt);
     if (!SK.on && !K.on && !modal && h1.x >= 225 && h1.x <= 245 && h1.y >= 226 && h1.y <= 258){
-      SK.tr = { dir:1, t:0, sfx:0, sx1:h1.x, sy1:h1.y, sx2:h2.x, sy2:h2.y }; target = null; joy = null;
+      SK.tr = { dir:1, t:0, sfx:0, sx1:h1.x, sy1:h1.y, sx2:h2.x, sy2:h2.y }; stopInput();
     }
   }
   while (prints.length && T-prints[0].t > 3.5) prints.shift();
@@ -922,7 +876,7 @@ function update(dt){
   CHESTS.forEach(c => { const d = Math.hypot(h1.x-c.x,h1.y-c.y); if (d > 30) c.near = 0; else if (d < 16 && !c.near && !modal){ c.near = 1; c.gone || (c.open ? reopen(c) : openChest(c)); } });   // повтор — только после отхода
   ORN.forEach(o => { if (!o.got && !modal && Math.hypot(h1.x-o.x,h1.y-o.y) < 14){ o.got = 1; Q.n++; Q.inv.push(o.c); if (ac){ note(1318,ac.currentTime,.25); note(1760,ac.currentTime+.08,.3); } toast("Шарики: "+Q.n+"/"+ORN.length); } });   // сбор шариков
   if (Q.dec && !Q.lit && !modal && Math.hypot(h1.x-PANEL.x,h1.y-PANEL.y) < 22){ Q.lit = 1; Q.st = T+1; sfx(); }   // рубильник → гирлянда → через 1 с буря
-  if (Q.st){ const t = T-Q.st; if (t > 0 && !Q.m){ Q.m = 1; modal = true; target = null; joy = null; }
+  if (Q.st){ const t = T-Q.st; if (t > 0 && !Q.m){ Q.m = 1; modal = true; stopInput(); }
     if (t > 1.1 && !Q.ch){ Q.ch = 1; CHESTS.push({ m:11, x:TREE.x, y:TREE.y+16, open:false }); }   // сундук Декабря под ёлкой
     if (t > 2.6 && Q.m === 1){ Q.m = 2; modal = false; } }
   QI.forEach(i => { if (i.q !== 'a' && !i.got && !modal && Math.hypot(h1.x-i.x,h1.y-i.y) < 12){ i.got = 1; QS[i.q].n++; if (ac){ note(1318,ac.currentTime,.25); note(1760,ac.currentTime+.08,.3); }
@@ -964,7 +918,7 @@ function update(dt){
         for (let k=0;k<6;k++) P("c",b.x,b.y-6,(Math.random()-.5)*36,-16-Math.random()*18,.5,k%2?C.red:C.gold,50);
         if (SU.berries >= 4){ SU.st = 2; sfx(); toast("Корзинка полна! Идём на плед устроить пикник"); } else toast("Ягоды: "+SU.berries+"/4"); } });
     } else if (SU.st === 2 && Math.hypot(h1.x-BLK.x,h1.y-BLK.y) < 34){
-      SU.st = 3; SU.t = T; SU.basket = 0; SU.c1 = SU.c2 = 0; target = null; joy = null; chime();
+      SU.st = 3; SU.t = T; SU.basket = 0; SU.c1 = SU.c2 = 0; stopInput(); chime();
       h1.x = BLK.x-10; h1.y = BLK.y+1; h2.x = BLK.x+10; h2.y = BLK.y+1; h1.dir = h2.dir = "d"; h1.hop = h2.hop = -2; h1.lean = 1; h2.lean = -1; h1.blush = h2.blush = true; h1.moving = h2.moving = false;
     } else if (SU.st === 3){
       const q = T-SU.t;
@@ -993,45 +947,58 @@ const $ = id => document.getElementById(id);
 function show(id,on){ $(id).style.display = on ? "flex" : "none"; }
 let curM = 0, tt, bt;
 function toast(t,ms=2600){ const e = $("toast"); e.textContent = t; e.style.display = "block"; clearTimeout(tt); tt = setTimeout(() => e.style.display = "none", ms); }
-function openChest(c){
+function openChest(c){ stopInput();
   if (c.m === 11){ modal = true; target = null; joy = null; BR = { c, t:T, b:0, f:0 }; sfx(); return; }   // сундук Декабря: без фото, распадается
   modal = true; target = null; joy = null; curM = c.m;
   if (CFG.quiz[c.m] && !c.ok) askQ(c); else unlock(c);       // январь — сразу, февраль — через вопрос
 }
-function reopen(c){ if (K.on) return; c.near = 1; modal = true; target = null; joy = null; curM = c.m; sfx(); showCal(c.m); }   // повторный просмотр месяца
-function unlock(c){ c.open = true; c.ok = 1; sfx(); if (CFG.quiz[c.m]) confetti(c.x,c.y-8); setTimeout(() => showCal(c.m), 700); }
+function reopen(c){ if (K.on) return; stopInput(); c.near = 1; modal = true; target = null; joy = null; curM = c.m; sfx(); showGal(c.m); }   // повторный просмотр месяца
+function unlock(c){ c.open = true; c.ok = 1; sfx(); if (CFG.quiz[c.m]) confetti(c.x,c.y-8); setTimeout(() => showGal(c.m), 700); }
 function askQ(c){ const q = CFG.quiz[c.m], b = $("qB"), m = $("qM"); $("qT").textContent = q.q; b.innerHTML = ""; m.textContent = "";   // окно загадки
   q.a.forEach((t,i) => { const e = document.createElement("button"); e.className = "btn"; e.textContent = t;
     e.onclick = () => { if (i === q.ok){ show("quiz",false); chime(); unlock(c); }
       else { e.classList.add("bad"); e.disabled = true; m.textContent = ["Не-а, попробуй ещё раз!","Мимо! Подумай ещё","Почти… но нет!"][Math.random()*3|0]; const k = e.closest(".card"); k.classList.remove("sk"); void k.offsetWidth; k.classList.add("sk"); } };
     b.appendChild(e); });
   show("quiz",true); }
-function showCal(mi){
-  curM = mi; $("calT").textContent = MONTHS[mi].toUpperCase()+" "+YEAR;
-  const g = $("calG"), data = (CAL[mi]||{}).days||{}; g.innerHTML = "";
-  ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].forEach(w => { const b = document.createElement("b"); b.textContent = w; g.appendChild(b); });
-  const first = (new Date(YEAR,mi,1).getDay()+6)%7, n = new Date(YEAR,mi+1,0).getDate();
-  for (let i=0;i<first;i++) g.appendChild(document.createElement("span"));
-  for (let d=1; d<=n; d++){ const b = document.createElement("button"); b.className = "d"+(data[d]?" y":""); b.textContent = d;
-    if (data[d]) b.onclick = () => showPol(mi,d); else b.disabled = true; g.appendChild(b); }
-  show("polv",false); show("cal",true);
+let videoAudio = false, curVid = null, gi = 0, gs = null;   // videoAudio — звук игры выключен, пока играет видео
+function syncAudioGain(){
+  if (!master || !ac) return;
+  const t = ac.currentTime;
+  master.gain.cancelScheduledValues(t);
+  master.gain.setValueAtTime((muted || videoAudio) ? 0 : .6, t);
 }
-function showPol(mi,d){
-  const it = CAL[mi].days[d], p = $("pol"); p.innerHTML = "";
-  const m = document.createElement("div"); m.className = "m";
-  const ph = () => { m.innerHTML = ""; const e = document.createElement("div"); e.className = "ph"; e.textContent = "Здесь будет фото"; m.appendChild(e); };
-  if (!it.src) ph();
-  else if (/\.(mp4|webm|mov)$/i.test(it.src)){ const v = document.createElement("video"); v.src = it.src; v.autoplay = v.loop = v.muted = v.controls = true; v.playsInline = true; v.onerror = ph; m.appendChild(v); }
-  else { const i = document.createElement("img"); i.src = it.src; i.alt = ""; i.onerror = ph; m.appendChild(i); }
-  const cap = document.createElement("div"); cap.className = "cap"; cap.textContent = it.t;
-  const dt = document.createElement("div"); dt.className = "dt"; dt.textContent = d+" "+GEN[mi]+" "+YEAR;
-  p.append(m,cap,dt); show("cal",false); show("polv",true);
+const vext = /\.(mp4|webm|mov)$/i, gpath = (mi,i) => "photos/"+MEDIA[mi].folder+"/"+MEDIA[mi].files[i];
+const hideUnmuteBtn = () => { $("gu").style.display = "none"; };
+function stopVideo(){ if (curVid){ const v = curVid; curVid = null; v.pause(); v.onerror = null; v.removeAttribute("src"); v.load(); } videoAudio = false; syncAudioGain(); hideUnmuteBtn(); }
+function galPh(m,t){ m.innerHTML = ""; const e = document.createElement("div"); e.className = "ph"; e.textContent = t; m.appendChild(e); }
+function galDraw(){ const mi = curM, M = MEDIA[mi], n = M.files.length, m = $("gm"); stopVideo(); m.innerHTML = "";   // слайд без подписей и дат
+  $("gT").textContent = MONTHS[mi].toUpperCase()+" "+YEAR; $("gC").textContent = n ? (gi+1)+" / "+n : "";
+  $("gPrev").style.display = $("gNext").style.display = n > 1 ? "block" : "none";
+  const d = $("gd"); d.innerHTML = ""; if (n > 1 && n <= 12) for (let k=0;k<n;k++){ const t = document.createElement("i"); if (k === gi) t.className = "on"; d.appendChild(t); }
+  if (!n){ galPh(m,"Здесь будут фото месяца"); return; }
+  const path = gpath(mi,gi);
+  if (vext.test(path)){ videoAudio = true; syncAudioGain();   // звук игры гаснет сразу, ещё до старта видео
+    const v = document.createElement("video"); v.controls = true; v.playsInline = true; v.loop = true; v.muted = false; v.volume = 1; v.autoplay = true; curVid = v;
+    v.addEventListener("play", () => { if (curVid !== v) return; videoAudio = true; syncAudioGain(); });
+    v.addEventListener("volumechange", () => { if (curVid !== v) return; if (!v.muted && !v.paused){ videoAudio = true; syncAudioGain(); hideUnmuteBtn(); } });
+    v.onerror = () => { if (curVid === v){ stopVideo(); galPh(m,"Не найден: "+path); } };
+    v.src = path; m.appendChild(v);
+    const p = v.play(); if (p && p.catch) p.catch(() => { if (curVid !== v) return; v.muted = true; $("gu").style.display = "block"; v.play().catch(() => {}); });   // автозапуск со звуком заблокирован → кнопка «Включить звук»
+  } else { const im = document.createElement("img"); im.alt = ""; im.onerror = () => galPh(m,"Не найден: "+path); im.src = path; m.appendChild(im); }
+  if (n > 1) [gi-1,gi+1].forEach(k => { const j = (k+n)%n; if (!vext.test(M.files[j])){ const pi = new Image(); pi.src = gpath(mi,j); } });   // предзагрузка соседних
 }
-$("polX").onclick = () => showCal(curM);
+function galGo(d){ const n = MEDIA[curM].files.length; if (n < 2) return; gi = (gi+d+n)%n; galDraw(); }
+function showGal(mi){ curM = mi; gi = 0; stopInput(); show("gal",true); galDraw(); }
+function closeGal(){ stopVideo(); show("gal",false); modal = false; stopInput(); }
+$("gX").onclick = closeGal; $("gPrev").onclick = () => galGo(-1); $("gNext").onclick = () => galGo(1);
+$("gu").onclick = () => { const v = curVid; if (!v) return; v.muted = false; v.volume = 1; videoAudio = true; syncAudioGain(); v.play().catch(() => {}); hideUnmuteBtn(); };
+$("gpol").addEventListener("pointerdown", e => { gs = { id:e.pointerId, x:e.clientX, y:e.clientY, ok:!e.target.closest("video") }; });   // свайп (не с видео и его контролов)
+addEventListener("pointerup", e => { if (!gs || e.pointerId !== gs.id) return; const dx = e.clientX-gs.x, dy = e.clientY-gs.y, ok = gs.ok; gs = null; if (ok && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)*1.5) galGo(dx < 0 ? 1 : -1); });
+addEventListener("pointercancel", () => { gs = null; });
 let fa = 0;                                                  // финал: сердце из фотографий
-$("fb").onclick = () => { show("fin2",false); fa = 0; if (CS){ CS.lock = 0; CS.fin = 0; CS.rpOn = 1; toast("Герои остаются в зале. Портал «В декабрь» — внизу, у входа",4500); } else modal = false; };   // после «Сердца из фото» — назад в декабрь
+$("fb").onclick = () => { show("fin2",false); fa = 0; stopInput(); if (CS){ CS.lock = 0; CS.fin = 0; CS.rpOn = 1; toast("Герои остаются в зале. Портал «В декабрь» — внизу, у входа",4500); } else modal = false; };   // после «Сердца из фото» — назад в декабрь
 function finale(){ const c = $("fc"), g = c.getContext("2d"); c.width = c.clientWidth; c.height = c.clientHeight; const W = c.width, H = c.height, rnd = Math.random;
-  const im = Object.values(CAL).flatMap(m => Object.values(m.days)).map(d => d.src).filter(u => u && !/\.(mp4|webm|mov)$/i.test(u)).map(u => { const i = new Image(); i.src = u; return i; });
+  const im = Object.values(MEDIA).flatMap(m => m.files.map(f => "photos/"+m.folder+"/"+f)).filter(u => !/\.(mp4|webm|mov)$/i.test(u)).map(u => { const i = new Image(); i.src = u; return i; });
   const cols = ["#f58fb5","#3f7fd6","#e6b422","#40916c","#d8352f","#8a5ad6"];
   const pol = (x,y,w,r,k) => { const i = im.length ? im[k % im.length] : 0; g.save(); g.translate(x,y); g.rotate(r); g.fillStyle = "#fff"; g.fillRect(-w/2,-w/2,w,w*1.2);
     if (i && i.complete && i.naturalWidth) g.drawImage(i,-w*.42,-w*.42,w*.84,w*.84); else { g.fillStyle = cols[k%6]; g.fillRect(-w*.42,-w*.42,w*.84,w*.84); } g.restore(); };
@@ -1042,8 +1009,6 @@ function finale(){ const c = $("fc"), g = c.getContext("2d"); c.width = c.client
     st.forEach(([x,y,p]) => { g.fillStyle = "rgba(255,240,180,"+(.4+.4*Math.sin(t*2+p))+")"; g.fillRect(x,y,2,2); });
     fl.forEach(f => { f.y += f.v/60; if (f.y > H+20){ f.y = -20; f.x = rnd()*W; } pol(f.x+Math.sin(t+f.p)*14,f.y,f.w,Math.sin(t+f.p)*.4,(f.p*5)|0); });   // снег из полароидов
     hp.forEach(([x,y,r],i) => pol(x,y,s*1.9,r,i)); requestAnimationFrame(loop); }; loop(); }
-$("calX").onclick = () => { show("cal",false); modal = false;
-};
 
 /* =====================================================================
    ЧАСТЬ 6. ЗВУК (Web Audio; запускается только после кнопки)
@@ -1107,7 +1072,7 @@ function splashSfx(){ if (!ac) return; const t = ac.currentTime;   // звук �
   g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.14,t+.12); g.gain.exponentialRampToValueAtTime(.001,t+.7);
   s.connect(f); f.connect(g); g.connect(master); s.start(t,Math.random()); s.stop(t+.72);
   [784,988,1175].forEach((fr,i) => tone(master,fr,t+.1+i*.14,.14,"sine",.045)); }
-$("mute").onclick = () => { muted = !muted; master.gain.value = muted ? 0 : .6; $("mute").textContent = muted ? "×" : "♪"; };
+$("mute").onclick = () => { muted = !muted; syncAudioGain(); $("mute").textContent = muted ? "×" : "♪"; };
 
 /* =====================================================================
    ЧАСТЬ 7. СТАРТ, КАМЕРА, ЦИКЛ ОТРИСОВКИ
@@ -1134,10 +1099,10 @@ function titleLoop(now){ if ($("start").style.display === "none") return; const 
 requestAnimationFrame(titleLoop);
 function startChime(){ const t = ac.currentTime; [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i) => { tone(master,f,t+i*.11,.9,"sine",.12); tone(master,f*2,t+i*.11,.5,"triangle",.04); }); }   // звон при запуске
 /* ===== Полноэкранный баннер квеста при первом входе в сезон ===== */
-const INTRO = [["ЗИМА","Переобуйтесь в коньки у катка, соберите ледяные сердечки на озере и откройте сундуки"],["ВЕСНА","Посадите и полейте цветы на грядке, соберите букет и поставьте его в вазу"],["ЛЕТО","Возьмите корзинку, соберите ягоды в оранжерее и устройте пикник на пледе"],["ОСЕНЬ","Зажгите тыквы факелом, соберите грибы в корзинку и развесьте их сушиться"],["ДЕКАБРЬ","Нарядите большую новогоднюю ёлку и откройте сундук у ёлки"]];
+const INTRO = [["ЗИМА","Соберите хворост и разожгите костёр у ворот, покатайтесь на катке (соберите 3 ледяные звёздочки) и откройте сундуки"],["ВЕСНА","Посадите и полейте цветы на грядке, соберите букет и поставьте его в вазу"],["ЛЕТО","Возьмите корзинку, соберите ягоды в оранжерее и устройте пикник на пледе"],["ОСЕНЬ","Зажгите тыквы факелом и откройте осенние сундуки"],["ДЕКАБРЬ","Нарядите большую новогоднюю ёлку и откройте сундук у ёлки"]];
 const introShown = [0,0,0,0,0], questCompleted = [0,0,0,0,0]; let intro = 0, introT;   // состояние по сезонам
-function showIntro(z){ const e = $("intro"); $("itT").textContent = INTRO[z][0]; $("itG").textContent = INTRO[z][1]; e.style.display = "flex"; void e.offsetWidth; e.style.opacity = 1; intro = 1; modal = true; target = null; joy = null; clearTimeout(introT); introT = setTimeout(hideIntro,3300); }   // пауза управления на время баннера
-function hideIntro(){ if (!intro) return; intro = 0; clearTimeout(introT); const e = $("intro"); e.style.opacity = 0; modal = false; setTimeout(() => { if (!intro) e.style.display = "none"; },650); }
+function showIntro(z){ const e = $("intro"); $("itT").textContent = INTRO[z][0]; $("itG").textContent = INTRO[z][1]; e.style.display = "flex"; void e.offsetWidth; e.style.opacity = 1; intro = 1; modal = true; stopInput(); clearTimeout(introT); introT = setTimeout(hideIntro,3300); }   // пауза управления на время баннера
+function hideIntro(){ if (!intro) return; intro = 0; clearTimeout(introT); const e = $("intro"); e.style.opacity = 0; modal = false; stopInput(); setTimeout(() => { if (!intro) e.style.display = "none"; },650); }
 $("intro").onclick = hideIntro;
 const gar = $("garland"); for (let i=0;i<22;i++){ const e = document.createElement("i"); e.style.animationDelay = (i%2?"-.6s":"0s"); gar.appendChild(e); }
 $("go").onclick = () => {
