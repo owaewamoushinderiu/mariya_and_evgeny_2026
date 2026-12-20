@@ -51,14 +51,15 @@ html,body{height:100%;margin:0;background:var(--bg);overflow:hidden;touch-action
 @keyframes sh{50%{transform:translateX(5px)}}
 #kb{position:fixed;right:calc(env(safe-area-inset-right,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:5;width:48px;height:48px;display:none;align-items:center;justify-content:center;background:var(--ink);border:3px solid var(--gold);box-shadow:3px 3px 0 #000;cursor:pointer;padding:0}
 #kb:active{transform:translateY(2px)}#kb svg{width:28px;height:24px}
-.modal{background:rgba(5,8,20,.8);display:none;padding:12px}
+.modal{background:rgba(5,8,20,.8);display:none;padding:12px;overflow-y:auto;justify-content:safe center}
 .card{background:var(--paper);color:var(--ink);border:4px solid #000;box-shadow:6px 6px 0 var(--line);padding:14px;max-width:360px;width:100%;box-sizing:border-box;text-align:center}
 .card h2{font-size:13px;margin:0 0 12px}
-.pol{background:#fff;padding:12px;box-shadow:0 6px 0 #0005,0 0 0 2px #ccc;transform:rotate(-2.5deg);width:min(300px,calc(100vw - 140px))}
-.pol .m{width:100%;aspect-ratio:1;background:#111;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.pol{background:#fff;padding:12px;box-shadow:0 6px 0 #0005,0 0 0 2px #ccc;transform:rotate(-2.5deg);width:min(300px,54vh,calc(100vw - 140px));box-sizing:border-box}
+.pol .m{position:relative;width:100%;aspect-ratio:1;background:#111;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
 .pol .m img,.pol .m video{width:100%;height:100%;object-fit:contain;display:block}
 .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#fff8;font-size:9px;line-height:1.8;padding:12px;box-sizing:border-box;
  background:repeating-conic-gradient(#2b3a6b 0 25%,#243160 0 50%) 0 0/16px 16px}
+.ldg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(17,17,17,.75);color:#fff;font-size:10px;pointer-events:none}
 #gcard{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:440px}
 #gh{display:flex;justify-content:space-between;align-items:center;width:min(340px,92vw);color:#fff;font-size:11px}
 #gT{color:var(--gold);text-shadow:2px 2px 0 #000}
@@ -626,11 +627,11 @@ function csFrame(dt,W,H){ const c = CS, t = T-c.t, wb = Math.round(H*.5), yf = w
   R(-6,-6,W+12,H+12,"#06070f");
   for (let y=0;y<wb;y+=4) R(0,y,W,4,mix("#050a22","#1c2756",y/wb));   // ночное небо
   c.st.forEach(([a,b,p]) => R(a*W,b*wb*.8,1,1,((T*2+p)|0)%3 ? "#fff" : "#8892c8")); R(W*.8,wb*.14,7,7,"#f4f0d0"); R(W*.8+1,wb*.14-1,5,9,"#f4f0d0");
-  c.b.forEach(b => { const p = pp(b), hh = Math.round(b.h*(1-p*p)), jx = p > 0 && p < 1 ? Math.round((rr()-.5)*2) : 0;
-    R(b.x+jx,wb-hh,b.w,hh,"#0c1030"); R(b.x+jx,wb-hh,1,hh,"#18204e"); if (b.s%3 === 0) R(b.x+jx+(b.w>>1),wb-hh-4,1,4,"#0c1030");
-    if (p < .3) for (let yy=wb-hh+4;yy<wb-3;yy+=5) for (let xx=b.x+2;xx<b.x+b.w-2;xx+=4) R(xx+jx,yy,2,3,((xx*7+yy*13+b.s)%5) < 2 ? "#ffd966" : "#141a40");   // огоньки в окнах
-    if (p > 0 && p < 1){ if (rr() < .5) c.d.push({ x:b.x+rr()*b.w, y:wb-2, vx:(rr()-.5)*16, vy:-5-rr()*13, a:0, l:3+rr()*1.5, s:3+(rr()*4|0) });
-      if (p < .2){ ctx.globalAlpha = 1-p/.2; R(b.x-4,wb-10,b.w+8,10,"#fff0b0"); R(b.x,wb-18,b.w,18,"#ffb43a"); ctx.globalAlpha = 1; } } });   // вспышка у основания, пыль
+  c.b.forEach(b => { const bx = Math.round(b.x), bw = Math.max(4,Math.round(b.w)), p = pp(b), hh = Math.round(b.h*(1-p*p)), jx = p > 0 && p < 1 ? Math.round((rr()-.5)*2) : 0;
+    R(bx+jx,wb-hh,bw,hh,"#0c1030"); R(bx+jx,wb-hh,1,hh,"#18204e"); if (b.s%3 === 0) R(bx+jx+(bw>>1),wb-hh-4,1,4,"#0c1030");
+    if (p < .3) for (let yy=wb-hh+4;yy<wb-3;yy+=5) for (let xx=bx+2;xx<bx+bw-2;xx+=4) R(xx+jx,yy,2,3,((xx*7+yy*13+b.s)%5) < 2 ? "#ffd966" : "#141a40");   // огоньки в окнах
+    if (p > 0 && p < 1){ if (rr() < .5) c.d.push({ x:bx+rr()*bw, y:wb-2, vx:(rr()-.5)*16, vy:-5-rr()*13, a:0, l:3+rr()*1.5, s:3+(rr()*4|0) });
+      if (p < .2){ ctx.globalAlpha = 1-p/.2; R(bx-4,wb-10,bw+8,10,"#fff0b0"); R(bx,wb-18,bw,18,"#ffb43a"); ctx.globalAlpha = 1; } } });   // вспышка у основания, пыль
   c.d = c.d.filter(d => d.a < d.l).slice(-800); c.d.forEach(d => { d.a += dt; d.x += d.vx*dt; d.y += d.vy*dt; ctx.globalAlpha = (1-d.a/d.l)*.55; const z = Math.round(d.s*(1+d.a/d.l*.6)); R(d.x,d.y,z,z,["#8a8aa0","#c8c8d8","#505068"][d.s%3]); }); ctx.globalAlpha = 1;
   for (let k=0;k<=6;k++) R(Math.round(k*(W-3)/6),0,3,wb,"#0a0b14"); R(0,0,W,4,"#0a0b14"); R(0,wb,W,5,"#1a1c2a"); R(0,wb,W,1,"#3a3e5a");   // рама панорамного окна
   R(0,wb+5,W,H-wb,"#0d0e18"); for (let y=wb+6;y<H;y+=12) R(0,y,W,1,"#151826"); for (let i=0;i<8;i++){ ctx.globalAlpha = .1; R(W*.2,wb+8+i*9,W*.6,1,"#7a8cff"); } ctx.globalAlpha = 1;   // пол с отражением
@@ -969,7 +970,15 @@ function syncAudioGain(){
 }
 const vext = /\.(mp4|webm|mov)$/i, gpath = (mi,i) => "photos/"+MEDIA[mi].folder+"/"+MEDIA[mi].files[i];
 const hideUnmuteBtn = () => { $("gu").style.display = "none"; };
-function stopVideo(){ if (curVid){ const v = curVid; curVid = null; v.pause(); v.onerror = null; v.removeAttribute("src"); v.load(); } videoAudio = false; syncAudioGain(); hideUnmuteBtn(); }
+const IMG_CACHE = {}, VID_CACHE = {};   // кэш картинок и видео: создаются один раз и переиспользуются
+function loadImg(u){ return IMG_CACHE[u] || (IMG_CACHE[u] = (() => { const im = new Image(); im.decoding = "async"; im.src = u; return im; })()); }
+let warmed = 0;
+function warmVideo(){ if (warmed) return; warmed = 1; Object.values(MEDIA).forEach(m => m.files.forEach(f => { const u = "photos/"+m.folder+"/"+f;   // начать буферизацию видео заранее
+  if (vext.test(u) && !VID_CACHE[u]){ const v = document.createElement("video"); v.preload = "auto"; v.muted = true; v.playsInline = true; v.src = u; VID_CACHE[u] = v; v.load(); } })); }
+function startPreload(){ const q = []; for (let k=0;k<=10;k++){ const m = MEDIA[k]; if (m) m.files.forEach(f => { const u = "photos/"+m.folder+"/"+f; if (!vext.test(u)) q.push(u); }); }   // тихая фоновая подгрузка фото по порядку месяцев, по 3 одновременно
+  let i = 0, act = 0; const next = () => { while (act < 3 && i < q.length){ const im = loadImg(q[i++]); if (im.complete) continue; act++; const done = () => { act--; next(); }; im.addEventListener("load",done,{ once:true }); im.addEventListener("error",done,{ once:true }); } if (!act && i >= q.length) warmVideo(); };
+  next(); }
+function stopVideo(){ if (curVid){ const v = curVid; curVid = null; v.pause(); v.onplay = v.onvolumechange = v.onerror = v.oncanplay = v.onplaying = null; } videoAudio = false; syncAudioGain(); hideUnmuteBtn(); }   // src не сбрасываем: видео остаётся в кэше
 function galPh(m,t){ m.innerHTML = ""; const e = document.createElement("div"); e.className = "ph"; e.textContent = t; m.appendChild(e); }
 function galDraw(){ const mi = curM, M = MEDIA[mi], n = M.files.length, m = $("gm"); stopVideo(); m.innerHTML = "";   // слайд без подписей и дат
   $("gT").textContent = MONTHS[mi].toUpperCase()+" "+YEAR; $("gC").textContent = n ? (gi+1)+" / "+n : "";
@@ -978,14 +987,18 @@ function galDraw(){ const mi = curM, M = MEDIA[mi], n = M.files.length, m = $("g
   if (!n){ galPh(m,"Здесь будут фото месяца"); return; }
   const path = gpath(mi,gi);
   if (vext.test(path)){ videoAudio = true; syncAudioGain();   // звук игры гаснет сразу, ещё до старта видео
-    const v = document.createElement("video"); v.controls = true; v.playsInline = true; v.loop = true; v.muted = false; v.volume = 1; v.autoplay = true; curVid = v;
-    v.addEventListener("play", () => { if (curVid !== v) return; videoAudio = true; syncAudioGain(); });
-    v.addEventListener("volumechange", () => { if (curVid !== v) return; if (!v.muted && !v.paused){ videoAudio = true; syncAudioGain(); hideUnmuteBtn(); } });
-    v.onerror = () => { if (curVid === v){ stopVideo(); galPh(m,"Не найден: "+path); } };
-    v.src = path; m.appendChild(v);
+    let v = VID_CACHE[path]; if (v && v.error){ delete VID_CACHE[path]; v = null; }
+    if (!v){ v = document.createElement("video"); v.preload = "auto"; v.src = path; VID_CACHE[path] = v; }   // видео из кэша не перекачивается
+    v.controls = true; v.playsInline = true; v.loop = true; v.muted = false; v.volume = 1; v.autoplay = true; if (v.currentTime > 0) v.currentTime = 0; curVid = v;
+    v.onplay = () => { if (curVid !== v) return; videoAudio = true; syncAudioGain(); };
+    v.onvolumechange = () => { if (curVid !== v) return; if (!v.muted && !v.paused){ videoAudio = true; syncAudioGain(); hideUnmuteBtn(); } };
+    v.onerror = () => { if (curVid === v){ stopVideo(); delete VID_CACHE[path]; galPh(m,"Не найден: "+path); } };
+    m.appendChild(v);
+    if (v.readyState < 2){ const ld = document.createElement("div"); ld.className = "ldg"; ld.textContent = "Загрузка…"; m.appendChild(ld); v.oncanplay = v.onplaying = () => ld.remove(); }   // пока кадры не прогрузились
     const p = v.play(); if (p && p.catch) p.catch(() => { if (curVid !== v) return; v.muted = true; $("gu").style.display = "block"; v.play().catch(() => {}); });   // автозапуск со звуком заблокирован → кнопка «Включить звук»
-  } else { const im = document.createElement("img"); im.alt = ""; im.onerror = () => galPh(m,"Не найден: "+path); im.src = path; m.appendChild(im); }
-  if (n > 1) [gi-1,gi+1].forEach(k => { const j = (k+n)%n; if (!vext.test(M.files[j])){ const pi = new Image(); pi.src = gpath(mi,j); } });   // предзагрузка соседних
+  } else { const im = loadImg(path); im.alt = ""; im.draggable = false;
+    if (im.complete && !im.naturalWidth) galPh(m,"Не найден: "+path); else { im.onerror = () => { if (m.firstChild === im) galPh(m,"Не найден: "+path); }; m.appendChild(im); } }
+  if (n > 1) [gi-1,gi+1].forEach(k => { const j = (k+n)%n; if (!vext.test(M.files[j])) loadImg(gpath(mi,j)); });   // предзагрузка соседних
 }
 function galGo(d){ const n = MEDIA[curM].files.length; if (n < 2) return; gi = (gi+d+n)%n; galDraw(); }
 function showGal(mi){ curM = mi; gi = 0; stopInput(); show("gal",true); galDraw(); }
@@ -998,7 +1011,7 @@ addEventListener("pointercancel", () => { gs = null; });
 let fa = 0;                                                  // финал: сердце из фотографий
 $("fb").onclick = () => { show("fin2",false); fa = 0; stopInput(); if (CS){ CS.lock = 0; CS.fin = 0; CS.rpOn = 1; toast("Герои остаются в зале. Портал «В декабрь» — внизу, у входа",4500); } else modal = false; };   // после «Сердца из фото» — назад в декабрь
 function finale(){ const c = $("fc"), g = c.getContext("2d"); c.width = c.clientWidth; c.height = c.clientHeight; const W = c.width, H = c.height, rnd = Math.random;
-  const im = Object.values(MEDIA).flatMap(m => m.files.map(f => "photos/"+m.folder+"/"+f)).filter(u => !/\.(mp4|webm|mov)$/i.test(u)).map(u => { const i = new Image(); i.src = u; return i; });
+  const im = Object.values(MEDIA).flatMap(m => m.files.map(f => "photos/"+m.folder+"/"+f)).filter(u => !/\.(mp4|webm|mov)$/i.test(u)).map(loadImg);
   const cols = ["#f58fb5","#3f7fd6","#e6b422","#40916c","#d8352f","#8a5ad6"];
   const pol = (x,y,w,r,k) => { const i = im.length ? im[k % im.length] : 0; g.save(); g.translate(x,y); g.rotate(r); g.fillStyle = "#fff"; g.fillRect(-w/2,-w/2,w,w*1.2);
     if (i && i.complete && i.naturalWidth) g.drawImage(i,-w*.42,-w*.42,w*.84,w*.84); else { g.fillStyle = cols[k%6]; g.fillRect(-w*.42,-w*.42,w*.84,w*.84); } g.restore(); };
@@ -1106,8 +1119,10 @@ function hideIntro(){ if (!intro) return; intro = 0; clearTimeout(introT); const
 $("intro").onclick = hideIntro;
 const gar = $("garland"); for (let i=0;i<22;i++){ const e = document.createElement("i"); e.style.animationDelay = (i%2?"-.6s":"0s"); gar.appendChild(e); }
 $("go").onclick = () => {
+  if ("audioSession" in navigator) try { navigator.audioSession.type = "playback"; } catch (_) {}   // iOS: звук как у плеера
   ac = new (window.AudioContext||window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = .6; master.connect(ac.destination); startChime();
   want = 0; startTheme(0); $("mute").style.display = "block"; $("kb").style.display = "flex"; $("kb").onclick = hug; show("start",false); modal = false; started = 1;
+  startPreload();   // тихая подгрузка фото и прогрев видео
 };
 let S = 3;
 function resize(){                                  // масштаб подбирается под экран (целое число для чёткого пикселя)
